@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로보토미 코퍼레이션 정보 열람 챗봇</title>
+    <style>
+        body {
+            font-family: "Malgun Gothic", Arial, sans-serif;
+            width: 640px;
+            margin: 48px auto;
+            color: #e6edf3;
+            background-color: #0d1117;
+        }
+        h1 {
+            margin-bottom: 8px;
+            font-size: 24px;
+            color: #f0f6fc;
+        }
+        .subtitle {
+            margin-top: 0;
+            margin-bottom: 24px;
+            color: #8b949e;
+            font-size: 14px;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        #question-input {
+            flex: 1;
+            padding: 10px 12px;
+            font-size: 16px;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background-color: #161b22;
+        }
+        #question-input::placeholder {
+            color: #6e7681;
+        }
+        #send-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            background-color: #21262d;
+            color: #f0f6fc;
+        }
+        #send-button:hover:not(:disabled) {
+            background-color: #30363d;
+        }
+        #send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        #status {
+            min-height: 20px;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #8b949e;
+        }
+        #answer {
+            min-height: 100px;
+            margin-top: 8px;
+            padding: 16px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            line-height: 1.55;
+            color: #e6edf3;
+        }
+    </style>
+</head>
+<body>
+    <h1>로보토미 코퍼레이션 정보 열람 챗봇</h1>
+    <p class="subtitle">환상체에 대한 정보를 알려드립니다.</p>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="question-input"
+            placeholder="환상체 이름, 등급, 관리법 등을 질문하세요."
+        >
+        <button id="send-button">
+            질문 전송
+        </button>
+    </div>
+    <p id="status"></p>
+    <div id="answer">
+        환상체 정보가 여기에 표시됩니다.
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
