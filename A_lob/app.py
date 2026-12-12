@@ -118,8 +118,6 @@ def ask(request: QuestionRequest):
 
     return {"answer": answer}
 
-app.mount("/images", StaticFiles(directory="images"), name="images")
-
 def main():
     uvicorn.run(app, host="127.0.0.1", port=8011)
 

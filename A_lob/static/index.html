@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>로보토미 코퍼레이션 정보 열람 챗봇</title>
+  <title>로보토미 코퍼레이션 정보 열람</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,144 +13,165 @@
 
     body {
       background-color: #0b0c10;
-      color: #e2e8f0;
+      color: #e5e7eb;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       min-height: 100vh;
-      padding: 24px;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
     }
 
-    .layout {
-      max-width: 1200px;
-      margin: 0 auto;
+    .main-frame {
+      width: 100%;
+      max-width: 960px;
+      min-height: calc(100vh - 48px);
+      background-color: #12151c;
+      border: 2px solid #3a4254;
+      padding: 24px;
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
       align-items: start;
     }
 
-    .angela-only {
-      width: 100%;
-      aspect-ratio: 1 / 1;
+    .angela-box {
+      width: 180px;
+      height: 180px;
+      background-color: #0e1015;
       border: 2px solid #3a4254;
-      background-color: #14171f;
       overflow: hidden;
     }
 
-    .angela-only img {
+    .angela-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .right-panel {
+    .right-area {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      height: 100%;
+      min-width: 0;
     }
 
-    .search-form {
+    .search-bar {
       display: flex;
-      gap: 10px;
+      width: 100%;
+      height: 46px;
+      border: 2px solid #3a4254;
+      background-color: #0e1015;
+    }
+
+    .search-bar:focus-within {
+      border-color: #45a29e;
     }
 
     .search-input {
       flex: 1;
-      padding: 12px 14px;
-      background-color: #14171f;
-      border: 1px solid #3a4254;
-      color: #e2e8f0;
-      font-size: 1rem;
+      border: none;
+      background: transparent;
+      color: #f3f4f6;
+      padding: 0 14px;
+      font-size: 0.98rem;
       outline: none;
-    }
-
-    .search-input:focus {
-      border-color: #45a29e;
+      min-width: 0;
     }
 
     .search-btn {
-      padding: 12px 20px;
-      background-color: #1f2833;
-      border: 1px solid #3a4254;
-      color: #e2e8f0;
-      font-size: 0.95rem;
+      width: 84px;
+      border: none;
+      border-left: 2px solid #3a4254;
+      background-color: #1a1f2b;
+      color: #e5e7eb;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .search-btn:hover {
-      border-color: #45a29e;
+      background-color: #252c3d;
     }
 
-    .status-text {
-      font-size: 0.9rem;
-      color: #94a3b8;
+    .search-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
-    .result-box {
-      background-color: #14171f;
-      border: 1px solid #3a4254;
-      padding: 20px;
-      max-height: 70vh;
-      overflow-y: auto;
+    .content-box {
+      flex: 1;
+      min-height: 68vh;
+      background-color: #0e1015;
+      border: 2px solid #3a4254;
+      padding: 22px;
       white-space: pre-wrap;
-      line-height: 1.65;
+      line-height: 1.7;
+      font-size: 0.97rem;
+      overflow-y: auto;
     }
 
-    @media (max-width: 768px) {
-      .layout {
+    @media (max-width: 680px) {
+      .main-frame {
         grid-template-columns: 1fr;
+        padding: 16px;
       }
-      .angela-only {
-        width: 160px;
+      .angela-box {
+        width: 140px;
+        height: 140px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <div class="angela-only">
-      <img id="angelaImg" src="/static/images/Angela/angela_default.png" alt="안젤라" />
+  <div class="main-frame">
+    <div class="angela-box">
+      <img
+        id="angelaImg"
+        src="/data/images/Angela/angela_default.png"
+        alt="안젤라"
+      />
     </div>
 
-    <div class="right-panel">
-      <form class="search-form" id="searchForm">
+    <div class="right-area">
+      <form class="search-bar" id="askForm">
         <input
           type="text"
-          id="queryInput"
+          id="questionInput"
           class="search-input"
-          placeholder="환상체 이름을 입력하세요"
+          placeholder="환상체 이름 또는 코드를 입력하세요"
+          autocomplete="off"
           required
         />
-        <button type="submit" class="search-btn" id="submitBtn">질문 전송</button>
+        <button type="submit" class="search-btn" id="submitBtn">검색</button>
       </form>
 
-      <div class="status-text" id="statusText">대기 중</div>
-      <div class="result-box" id="resultBox">궁금한 환상체나 E.G.O 정보를 입력해 주세요.</div>
+      <div class="content-box" id="contentBox">열람할 환상체나 E.G.O 정보를 입력해 주세요.</div>
     </div>
   </div>
 
   <script>
-    const searchForm = document.getElementById('searchForm');
-    const queryInput = document.getElementById('queryInput');
+    const askForm = document.getElementById('askForm');
+    const questionInput = document.getElementById('questionInput');
     const submitBtn = document.getElementById('submitBtn');
-    const statusText = document.getElementById('statusText');
-    const resultBox = document.getElementById('resultBox');
+    const contentBox = document.getElementById('contentBox');
     const angelaImg = document.getElementById('angelaImg');
 
     const ANGELA_IMAGES = {
-      default: '/static/images/Angela/angela_default.png',
-      thinking: '/static/images/Angela/angela_thinking.png',
-      warning: '/static/images/Angela/angela_warning.png'
+      default: '/data/images/Angela/angela_default.png',
+      thinking: '/data/images/Angela/angela_thinking.png',
+      warning: '/data/images/Angela/angela_warning.png'
     };
 
-    searchForm.addEventListener('submit', async (e) => {
+    askForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const question = queryInput.value.trim();
+      const question = questionInput.value.trim();
       if (!question) return;
 
       submitBtn.disabled = true;
-      statusText.textContent = '응답을 불러오는 중입니다...';
       angelaImg.src = ANGELA_IMAGES.thinking;
+      contentBox.textContent = '기록을 조회하는 중입니다...';
 
       try {
         const res = await fetch('/ask', {
@@ -158,21 +179,20 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`서버 오류 (${res.status})`);
 
         const data = await res.json();
         const answer = data.answer || '표시할 내용이 없습니다.';
-        resultBox.textContent = answer;
-        resultBox.scrollTop = 0;
-        statusText.textContent = '응답을 받았습니다.';
+
+        contentBox.textContent = answer;
+        contentBox.scrollTop = 0;
 
         angelaImg.src = (answer.includes('ALEPH') || answer.includes('탈출'))
           ? ANGELA_IMAGES.warning
           : ANGELA_IMAGES.default;
       } catch (err) {
-        statusText.textContent = '오류가 발생했습니다.';
-        resultBox.textContent = `요청 처리 중 문제가 생겼습니다: ${err.message}`;
-        resultBox.scrollTop = 0;
+        contentBox.textContent = `오류가 발생했습니다: ${err.message}`;
+        contentBox.scrollTop = 0;
         angelaImg.src = ANGELA_IMAGES.warning;
       } finally {
         submitBtn.disabled = false;
