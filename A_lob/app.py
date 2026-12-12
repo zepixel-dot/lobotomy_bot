@@ -74,6 +74,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="RAG Web Chatbot", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/data", StaticFiles(directory="data"), name="data")
 
 
 @app.get("/")

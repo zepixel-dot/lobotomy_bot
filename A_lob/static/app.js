@@ -1,52 +1,59 @@
-const questionInput = document.querySelector("#question-input")
-const sendButton = document.querySelector("#send-button")
-const statusText = document.querySelector("#status")
-const answerBox = document.querySelector("#answer")
+const askForm = document.getElementById("askForm");
+const questionInput = document.getElementById("questionInput");
+const submitBtn = document.getElementById("submitBtn");
+const statusText = document.getElementById("statusText");
+const answerBox = document.getElementById("answerBox");
+const angelaImg = document.getElementById("angelaImg");
 
-async function sendQuestion() {
-    const question = questionInput.value.trim();
+const ANGELA_IMAGES = {
+  default: "/data/images/Angela/angela_default.png",
+  thinking: "/data/images/Angela/angela_thinking.png",
+  warning: "/data/images/Angela/angela_warning.png",
+};
 
-    console.log("입력한 질문 : ", question);
-
-    if (question === "") {
-        statusText.textContent = "질문을 입력하세요.";
-        return;
-    }
-
-    sendButton.disabled = true;
-    statusText.textContent = "서버에 질문을 보내는 중입니다.";
-    answerBox.textContent = "";
-
-    const requestData = {question: question};
-    console.log("전송할 JSON 데이터 :", requestData);
-    try {
-        const response = await fetch("/ask", {
-            method: "POST",
-            headers: {"Content-Type" : "application/json"},
-            body: JSON.stringify(requestData)
-        });
-        console.log("HTTP 상태 코드 : ", response.status);
-
-        const responseData = await response.json();
-        console.log("서버 응답 데이터 : ", responseData);
-        if (!response.ok) {
-            throw new Error(responseData.detail || "서버 요청에 실패했습니다.");
-        }
-        statusText.textContent = "응답을 받았습니다."
-        answerBox.textContent = responseData.answer;
-    } catch (error) {
-        console.error("요청 오류 : ", error);
-        statusText.textContent = "오류가 발생했습니다.";
-        answerBox.textContent = error.message;
-    } finally {
-        sendButton.disabled = false;
-    }
+function setAngelaImage(state) {
+  if (!angelaImg) return;
+  angelaImg.src = ANGELA_IMAGES[state] || ANGELA_IMAGES.default;
 }
 
-sendButton.addEventListener("click", sendQuestion);
+askForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = questionInput.value.trim();
+  if (!question) return;
 
-questionInput.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" && !event.isComposing) {
-        sendQuestion();
+  submitBtn.disabled = true;
+  statusText.textContent = "응답을 불러오는 중입니다...";
+  setAngelaImage("thinking");
+
+  try {
+    const response = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`서버 오류 (${response.status})`);
     }
+
+    const data = await response.json();
+    const answer = data.answer || "표시할 내용이 없습니다.";
+
+    answerBox.textContent = answer;
+    answerBox.scrollTop = 0;
+    statusText.textContent = "응답을 받았습니다.";
+
+    if (answer.includes("ALEPH") || answer.includes("탈출")) {
+      setAngelaImage("warning");
+    } else {
+      setAngelaImage("default");
+    }
+  } catch (err) {
+    statusText.textContent = "오류가 발생했습니다.";
+    answerBox.textContent = `요청 처리 중 문제가 발생했습니다: ${err.message}`;
+    answerBox.scrollTop = 0;
+    setAngelaImage("warning");
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
