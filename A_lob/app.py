@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from google import genai
 
+
 from config import (
     ENV_PATH, DOC_PATH, MIN_SIMILARITY, REJECTION_MESSAGE,
     STATIC_DIR, TOP_K
@@ -116,6 +117,8 @@ def ask(request: QuestionRequest):
     print(answer)
 
     return {"answer": answer}
+
+app.mount("/images", StaticFiles(directory="images"), name="images")
 
 def main():
     uvicorn.run(app, host="127.0.0.1", port=8011)
