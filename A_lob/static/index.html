@@ -3,19 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lobotomy Corp. - 환상체 정보 열람 터미널</title>
+  <title>로보토미 코퍼레이션 정보 열람 챗봇</title>
   <style>
-    :root {
-      --bg-dark: #0b0c10;
-      --panel-bg: #14171f;
-      --border-color: #3a4254;
-      --accent-cyan: #45a29e;
-      --accent-amber: #e6a15c;
-      --accent-red: #d9534f;
-      --text-main: #e2e8f0;
-      --text-muted: #8b9bb4;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -23,413 +12,172 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: #0b0c10;
+      color: #e2e8f0;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    /* 전체 외곽 프레임 (와이어프레임 바깥 사각형) */
-    .terminal-frame {
-      width: 100%;
-      max-width: 1280px;
-      height: 88vh;
-      background-color: var(--panel-bg);
-      border: 2px solid var(--border-color);
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 24px;
+      min-height: 100vh;
       padding: 24px;
     }
 
-    /* ================= 좌측 영역 ================= */
-    .left-column {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100%;
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    /* 왼쪽 위: 안젤라 외형 박스 */
-    .angela-box {
+    /* 왼쪽 위: 안젤라 이미지만 표시 */
+    .angela-only {
       width: 100%;
       aspect-ratio: 1 / 1;
-      border: 2px solid var(--border-color);
-      background-color: #090b0e;
-      position: relative;
+      border: 2px solid #3a4254;
+      background-color: #14171f;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
     }
 
-    .angela-box img {
+    .angela-only img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.25s ease, filter 0.25s ease;
+      display: block;
     }
 
-    /* 대화/로딩 상태에 따른 미세 연출 */
-    .angela-box.thinking img {
-      filter: brightness(0.8) contrast(1.1);
-    }
-
-    .angela-label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(11, 12, 16, 0.82);
-      border-top: 1px solid var(--border-color);
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: var(--accent-cyan);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* 왼쪽 아래: 와이어프레임 하단 박스 (상태창 / 안젤라 한마디 / 시스템 로그) */
-    .left-bottom-box {
-      width: 100%;
-      height: 170px;
-      border: 2px solid var(--border-color);
-      background-color: #0e1117;
-      padding: 14px;
+    /* 오른쪽: 검색창 + 결과 영역 */
+    .right-panel {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      font-size: 0.85rem;
+      gap: 16px;
     }
 
-    .status-header {
-      color: var(--accent-amber);
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      border-bottom: 1px solid #252b38;
-      padding-bottom: 6px;
-    }
-
-    .angela-quote {
-      color: var(--text-main);
-      line-height: 1.45;
-      font-size: 0.84rem;
-      overflow-y: auto;
-      margin: 8px 0;
-    }
-
-    .system-meta {
-      color: var(--text-muted);
-      font-size: 0.75rem;
+    .search-form {
       display: flex;
-      justify-content: space-between;
-    }
-
-    /* ================= 우측 영역 ================= */
-    .right-column {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      height: 100%;
-      min-height: 0; /* 내부 스크롤 동작 필수 속성 */
-    }
-
-    /* 오른쪽 위: 검색 바 */
-    .search-bar {
-      width: 100%;
-      height: 54px;
-      border: 2px solid var(--border-color);
-      background-color: #0e1117;
-      display: flex;
-      align-items: center;
-      padding: 0 12px;
       gap: 10px;
-    }
-
-    .search-bar:focus-within {
-      border-color: var(--accent-cyan);
     }
 
     .search-input {
       flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text-main);
+      padding: 12px 14px;
+      background-color: #14171f;
+      border: 1px solid #3a4254;
+      color: #e2e8f0;
       font-size: 1rem;
+      outline: none;
     }
 
-    .search-input::placeholder {
-      color: var(--text-muted);
+    .search-input:focus {
+      border-color: #45a29e;
     }
 
     .search-btn {
+      padding: 12px 20px;
       background-color: #1f2833;
-      color: var(--accent-cyan);
-      border: 1px solid var(--accent-cyan);
-      padding: 8px 18px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      border: 1px solid #3a4254;
+      color: #e2e8f0;
+      font-size: 0.95rem;
       cursor: pointer;
-      transition: background-color 0.2s, color 0.2s;
     }
 
     .search-btn:hover {
-      background-color: var(--accent-cyan);
-      color: #0b0c10;
+      border-color: #45a29e;
     }
 
-    .search-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .status-text {
+      font-size: 0.9rem;
+      color: #94a3b8;
     }
 
-    /* 오른쪽 밑: 내용 출력 박스 (와이어프레임 스크롤바 포함) */
-    .content-box {
-      flex: 1;
-      border: 2px solid var(--border-color);
-      background-color: #0e1117;
-      padding: 24px;
+    .result-box {
+      background-color: #14171f;
+      border: 1px solid #3a4254;
+      padding: 20px;
+      max-height: 70vh;
       overflow-y: auto;
-      line-height: 1.7;
-      font-size: 0.96rem;
-    }
-
-    /* 와이어프레임 우측 세로 스크롤바 커스텀 */
-    .content-box::-webkit-scrollbar {
-      width: 14px;
-    }
-
-    .content-box::-webkit-scrollbar-track {
-      background: #14171f;
-      border-left: 2px solid var(--border-color);
-    }
-
-    .content-box::-webkit-scrollbar-thumb {
-      background: #3a4254;
-      border: 2px solid #14171f;
-    }
-
-    .content-box::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-cyan);
-    }
-
-    /* 출력 내용 내부 스타일 */
-    .entry-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .abno-thumb {
-      width: 72px;
-      height: 72px;
-      border: 1px solid var(--border-color);
-      object-fit: cover;
-      background: #000;
-    }
-
-    .answer-body {
       white-space: pre-wrap;
-      word-break: keep-all;
+      line-height: 1.65;
     }
 
-    .source-tags {
-      margin-top: 20px;
-      padding-top: 12px;
-      border-top: 1px dashed #2a3140;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .source-tag {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      background: #1a202c;
-      border: 1px solid var(--border-color);
-      color: var(--accent-amber);
-    }
-
-    /* 반응형 대응 */
-    @media (max-width: 820px) {
-      .terminal-frame {
+    @media (max-width: 768px) {
+      .layout {
         grid-template-columns: 1fr;
-        height: auto;
       }
-      .left-column {
-        flex-direction: row;
-        gap: 12px;
-      }
-      .angela-box {
-        width: 140px;
-      }
-      .left-bottom-box {
-        height: 140px;
-        flex: 1;
-      }
-      .content-box {
-        min-height: 400px;
+      .angela-only {
+        width: 160px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="layout">
+    <div class="angela-only">
+      <img id="angelaImg" src="/static/images/angela_default.png" alt="안젤라" />
+    </div>
 
-  <div class="terminal-frame">
-    <!-- 좌측 영역 -->
-    <aside class="left-column">
-      <!-- 왼쪽 위: 안젤라 외형 -->
-      <div class="angela-box" id="angelaBox">
-        <!-- 실제 안젤라 이미지 경로로 교체하세요 (예: /static/images/angela_default.png) -->
-        <img id="angelaImg" src="/static/images/angela_default.png" alt="Angela" onerror="this.style.display='none'" />
-        <div class="angela-label">
-          <span>AI // ANGELA</span>
-          <span id="angelaState">ONLINE</span>
-        </div>
-      </div>
-
-      <!-- 왼쪽 아래: 보조 정보 / 안젤라 코멘트 박스 -->
-      <div class="left-bottom-box">
-        <div class="status-header">SYSTEM STATUS // LOBOTOMY CORP.</div>
-        <div class="angela-quote" id="angelaQuote">
-          "관리자님, 열람하실 환상체 코드나 명칭, 혹은 관리법을 입력해 주십시오."
-        </div>
-        <div class="system-meta">
-          <span>DB: ENCYCLOPEDIA</span>
-          <span id="queryTime">READY</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- 우측 영역 -->
-    <main class="right-column">
-      <!-- 오른쪽 위: 검색 입력창 -->
-      <form class="search-bar" id="searchForm">
+    <div class="right-panel">
+      <form class="search-form" id="searchForm">
         <input
           type="text"
           id="queryInput"
           class="search-input"
-          placeholder="환상체 이름, 코드(예: O-03-03), 작업 효율, E.G.O 정보 검색..."
-          autocomplete="off"
+          placeholder="환상체 이름을 입력하세요"
           required
         />
-        <button type="submit" class="search-btn" id="submitBtn">열람</button>
+        <button type="submit" class="search-btn" id="submitBtn">질문 전송</button>
       </form>
 
-      <!-- 오른쪽 밑: 내용 출력창 -->
-      <section class="content-box" id="contentBox">
-        <div class="answer-body" id="answerOutput">
-          [안내] 우측 상단 검색창에 질문을 입력하면 중앙 데이터베이스에서 해당 환상체 기록을 조회합니다.
-
-          • 예시 1: "단 한 번의 악과 수백 가지 선행 관리법 알려줘"
-          • 예시 2: "백야의 작업 효율과 탈출 시 주의사항은?"
-          • 예시 3: "ALEPH 등급 환상체 목록 보여줘"
-        </div>
-      </section>
-    </main>
+      <div class="status-text" id="statusText">대기 중</div>
+      <div class="result-box" id="resultBox">궁금한 환상체나 E.G.O 정보를 입력해 주세요.</div>
+    </div>
   </div>
 
   <script>
     const searchForm = document.getElementById('searchForm');
     const queryInput = document.getElementById('queryInput');
     const submitBtn = document.getElementById('submitBtn');
-    const answerOutput = document.getElementById('answerOutput');
-    const angelaBox = document.getElementById('angelaBox');
+    const statusText = document.getElementById('statusText');
+    const resultBox = document.getElementById('resultBox');
     const angelaImg = document.getElementById('angelaImg');
-    const angelaState = document.getElementById('angelaState');
-    const angelaQuote = document.getElementById('angelaQuote');
-    const queryTime = document.getElementById('queryTime');
 
-    // 안젤라 표정 상태별 이미지 경로 (필요에 맞게 파일명 수정)
-    const ANGELA_SPRITES = {
-      default: 'data/images/Angela/angela_default.png',
-      thinking: 'data/images/Angela/angela_thinking.png',
-      warning: 'data/images/Angela/angela_warning.png'
+    const ANGELA_IMAGES = {
+      default: '/images/Angela/angela_default.png',
+      thinking: '/images/Angela/angela_thinking.png',
+      warning: '/images/Angela/angela_warning.png'
     };
-
-    function setAngelaMood(mood, stateText, quoteText) {
-      if (ANGELA_SPRITES[mood]) {
-        angelaImg.src = ANGELA_SPRITES[mood];
-      }
-      angelaState.textContent = stateText;
-      angelaQuote.textContent = `"${quoteText}"`;
-      angelaBox.classList.toggle('thinking', mood === 'thinking');
-    }
 
     searchForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const question = queryInput.value.trim();
       if (!question) return;
 
-      // 로딩 상태 전환
       submitBtn.disabled = true;
-      setAngelaMood('thinking', 'SEARCHING...', '데이터베이스에서 해당 기록을 인출하고 있습니다. 잠시만 기다려 주십시오.');
-      answerOutput.innerHTML = '<span style="color: #8b9bb4;">기록 검색 중...</span>';
-
-      const startTime = performance.now();
+      statusText.textContent = '응답을 불러오는 중입니다...';
+      angelaImg.src = ANGELA_IMAGES.thinking;
 
       try {
-        const response = await fetch('/ask', {
+        const res = await fetch('/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question })
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        if (!response.ok) {
-          throw new Error(`서버 응답 오류 (${response.status})`);
-        }
+        const data = await res.json();
+        const answer = data.answer || '표시할 내용이 없습니다.';
+        resultBox.textContent = answer;
+        statusText.textContent = '응답을 받았습니다.';
 
-        const data = await response.json();
-        const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
-        queryTime.textContent = `${elapsed}s`;
-
-        // 답변 렌더링 (백엔드 반환 형식에 맞춰 data.answer 사용)
-        const answerText = data.answer || '표시할 내용이 없습니다.';
-        let html = `<div class="answer-body">${escapeHtml(answerText)}</div>`;
-
-        // 백엔드에서 sources 배열을 내려주는 경우 하단 태그로 표시
-        if (Array.isArray(data.sources) && data.sources.length > 0) {
-          const tags = data.sources
-            .map(src => `<span class="source-tag">${escapeHtml(typeof src === 'string' ? src : src.name || src.id)}</span>`)
-            .join('');
-          html += `<div class="source-tags">${tags}</div>`;
-        }
-
-        answerOutput.innerHTML = html;
-
-        // ALEPH나 위험 키워드 감지 시 안젤라 경고 표정 연출
-        if (answerText.includes('ALEPH') || answerText.includes('탈출')) {
-          setAngelaMood('warning', 'CAUTION', '위험 등급 개체의 기록이 포함되어 있습니다. 열람에 주의를 기울이십시오.');
-        } else {
-          setAngelaMood('default', 'COMPLETED', '요청하신 기록의 출력이 완료되었습니다.');
-        }
-
+        angelaImg.src = (answer.includes('ALEPH') || answer.includes('탈출'))
+          ? ANGELA_IMAGES.warning
+          : ANGELA_IMAGES.default;
       } catch (err) {
-        setAngelaMood('warning', 'ERROR', '기록 인출 중 오류가 발생했습니다. 시스템 상태를 확인해 주십시오.');
-        answerOutput.innerHTML = `<span style="color: #d9534f;">[오류] ${escapeHtml(err.message)}</span>`;
+        statusText.textContent = '오류가 발생했습니다.';
+        resultBox.textContent = `요청 처리 중 문제가 생겼습니다: ${err.message}`;
+        angelaImg.src = ANGELA_IMAGES.warning;
       } finally {
         submitBtn.disabled = false;
       }
     });
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
   </script>
 </body>
 </html>
