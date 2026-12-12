@@ -1,5 +1,6 @@
 import os
 import json
+from pathlib import Path
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -18,15 +19,20 @@ from embedding_service import load_or_create_doc_index
 from llm_service import generate_answer
 from retrieval_service import filter_results_by_similarity, retrieve_docs_by_embedding
 
+BASE_DIR = Path(__file__).resolve().parent
+
+
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=1)
+
 
 def create_gemini_client():
     load_dotenv(ENV_PATH)
     api_key = os.getenv("GEMINI_API_KEY")
-    if api_key is None: raise RuntimeError(".env 파일에서 GEMINI_API_KEY가 없습니다.")
-    client = genai.Client(api_key=api_key)
-    return client
+    if api_key is None:
+        raise RuntimeError(".env 파일에서 GEMINI_API_KEY가 없습니다.")
+    return genai.Client(api_key=api_key)
+
 
 def build_reference_context(retrieval_results):
     reference_parts = []
@@ -53,6 +59,7 @@ def build_reference_context(retrieval_results):
 
     return "\n\n".join(reference_parts)
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("=== RAG 웹 챗봇 초기화 ===")
@@ -62,7 +69,6 @@ async def lifespan(app: FastAPI):
     print("불러온 지식 문서 수: ", len(documents))
     doc_index = load_or_create_doc_index(gemini_client, documents)
 
-    # 여러 API 함수에서 사용할 데이터를 FastAPI app에 저장한다.
     app.state.gemini_client = gemini_client
     app.state.doc_index = doc_index
     print("사용할 문서 인덱스 수: ", len(doc_index))
@@ -71,41 +77,39 @@ async def lifespan(app: FastAPI):
     yield
     print("=== RAG 웹 챗봇 서버 종료 ===")
 
+
 app = FastAPI(title="RAG Web Chatbot", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/data", StaticFiles(directory=BASE_DIR / "data"), name="data")
 
 
 @app.get("/")
 def index():
     return FileResponse(STATIC_DIR / "index.html")
 
+
 @app.post("/ask")
 def ask(request: QuestionRequest):
     print("\n[서버] POST /ask 요청을 받았습니다.")
     question = request.question.strip()
-    if question == "": raise HTTPException(status_code=400, detail="질문을 입력하세요")
+    if question == "":
+        raise HTTPException(status_code=400, detail="질문을 입력하세요")
     gemini_client = app.state.gemini_client
     doc_index = app.state.doc_index
     print("\n==========================")
     print("사용자 질문 : ", question)
 
-    # 1. 임베딩 기반 문서 검색
     retrieval_results = retrieve_docs_by_embedding(gemini_client, doc_index, question, top_k=TOP_K)
-
-    # 2. 최소 유사도 적용
     filtered_results = filter_results_by_similarity(retrieval_results, MIN_SIMILARITY)
 
-    # MIN_SIMILARITY 이상의 문서가 없는 경우에는 REJECTION MESSAGE를 바로 출력해준다.
     if len(filtered_results) == 0:
         print("관련 근거를 찾지 못해 생성 모델을 호출하지 않습니다.")
         return {"answer": REJECTION_MESSAGE}
 
-    # 3. 참고 문맥 구성
     reference_context = build_reference_context(filtered_results)
     print("\n=== 생성 모델에 전달할 참고 문서 === ")
     print(reference_context)
 
-    # 4. gemini를 활용한 답변 생성
     try:
         answer = generate_answer(gemini_client, question, reference_context)
     except RuntimeError as error:
@@ -117,8 +121,10 @@ def ask(request: QuestionRequest):
 
     return {"answer": answer}
 
+
 def main():
     uvicorn.run(app, host="127.0.0.1", port=8011)
+
 
 if __name__ == "__main__":
     main()
