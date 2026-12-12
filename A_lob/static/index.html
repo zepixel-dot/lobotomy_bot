@@ -15,44 +15,16 @@
       background-color: #0e1015;
       color: #e5e7eb;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-      padding: 28px 36px;
+      padding: 32px 40px;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    .top-layout {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* 왼쪽 위: 안젤라 이미지만 표시 */
-    .angela-box {
-      width: 180px;
-      height: 180px;
-      background-color: #161922;
-      border: 1px solid #2e3442;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .angela-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .header-search {
-      min-width: 0;
-    }
-
     h1 {
-      font-size: 1.9rem;
+      font-size: 2rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -60,24 +32,24 @@
     .subtitle {
       color: #9ca3af;
       font-size: 0.95rem;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
     .search-form {
       display: flex;
       gap: 12px;
+      margin-bottom: 16px;
     }
 
     .search-input {
       flex: 1;
-      padding: 13px 16px;
+      padding: 14px 16px;
       background-color: #12151c;
       border: 1px solid #374151;
       border-radius: 6px;
       color: #f3f4f6;
       font-size: 1rem;
       outline: none;
-      min-width: 0;
     }
 
     .search-input:focus {
@@ -85,7 +57,7 @@
     }
 
     .submit-btn {
-      padding: 13px 22px;
+      padding: 14px 24px;
       background-color: #181c24;
       border: 1px solid #374151;
       border-radius: 6px;
@@ -107,7 +79,7 @@
     .status-text {
       color: #9ca3af;
       font-size: 0.92rem;
-      margin: 14px 0 10px;
+      margin-bottom: 14px;
       min-height: 1.2em;
     }
 
@@ -115,61 +87,32 @@
       background-color: #161922;
       border: 1px solid #2b313e;
       border-radius: 6px;
-      padding: 22px 24px;
+      padding: 24px;
       white-space: pre-wrap;
       line-height: 1.7;
       font-size: 0.98rem;
-      min-height: 280px;
-      max-height: 70vh;
-      overflow-y: auto;
-    }
-
-    @media (max-width: 720px) {
-      body {
-        padding: 20px;
-      }
-      .top-layout {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-      .angela-box {
-        width: 140px;
-        height: 140px;
-      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="top-layout">
-      <div class="angela-box">
-        <img
-          id="angelaImg"
-          src="/data/images/Angela/angela_default.png"
-          alt="안젤라"
-        />
-      </div>
+    <h1>로보토미 코퍼레이션 정보 열람 챗봇</h1>
+    <p class="subtitle">환상체에 대한 정보를 알려드립니다.</p>
 
-      <div class="header-search">
-        <h1>로보토미 코퍼레이션 정보 열람 챗봇</h1>
-        <p class="subtitle">환상체에 대한 정보를 알려드립니다.</p>
+    <form class="search-form" id="askForm">
+      <input
+        type="text"
+        id="questionInput"
+        class="search-input"
+        placeholder="궁금한 환상체 이름을 입력하세요"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="submit-btn" id="submitBtn">질문 전송</button>
+    </form>
 
-        <form class="search-form" id="askForm">
-          <input
-            type="text"
-            id="questionInput"
-            class="search-input"
-            placeholder="궁금한 환상체 이름을 입력하세요"
-            autocomplete="off"
-            required
-          />
-          <button type="submit" class="submit-btn" id="submitBtn">질문 전송</button>
-        </form>
-      </div>
-    </div>
-
-    <div class="status-text" id="statusText">대기 중입니다.</div>
-    <div class="answer-box" id="answerBox">열람할 환상체나 E.G.O 정보를 입력해 주세요.</div>
+    <div class="status-text" id="statusText">응답을 받았습니다.</div>
+    <div class="answer-box" id="answerBox">궁금한 환상체 이름을 입력해 주세요.</div>
   </div>
 
   <script src="/static/app.js"></script>

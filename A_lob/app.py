@@ -10,7 +10,6 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from google import genai
 
-
 from config import (
     ENV_PATH, DOC_PATH, MIN_SIMILARITY, REJECTION_MESSAGE,
     STATIC_DIR, TOP_K
@@ -74,7 +73,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="RAG Web Chatbot", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.mount("/data", StaticFiles(directory="data"), name="data")
 
 
 @app.get("/")
