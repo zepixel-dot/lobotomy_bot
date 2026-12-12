@@ -83,16 +83,14 @@ def empty_abnormality_schema(grade: str = "", source_url: str = "") -> dict:
         "환상체 관리 방법": {},
         "장비": {
             "E.G.O GIFT": {
-                "이미지_URL": MISSING_VALUE,
-                "이미지_경로": MISSING_VALUE,
                 "획득 확률": MISSING_VALUE,
                 "착용 효과": MISSING_VALUE,
                 "착용 모습": MISSING_VALUE,
+                "이미지_URL": MISSING_VALUE,
+                "이미지_경로": MISSING_VALUE,
             },
             "무기 (E.G.O Weapon)": {
                 "이름": MISSING_VALUE,
-                "이미지_URL": MISSING_VALUE,
-                "이미지_경로": MISSING_VALUE,
                 "공격 유형": MISSING_VALUE,
                 "무기 등급": MISSING_VALUE,
                 "피해량": MISSING_VALUE,
@@ -101,11 +99,11 @@ def empty_abnormality_schema(grade: str = "", source_url: str = "") -> dict:
                 "제조 비용": MISSING_VALUE,
                 "장착 요구 조건": MISSING_VALUE,
                 "추가 효과": MISSING_VALUE,
+                "이미지_URL": MISSING_VALUE,
+                "이미지_경로": MISSING_VALUE,
             },
             "방어구 (E.G.O Suit)": {
                 "이름": MISSING_VALUE,
-                "이미지_URL": MISSING_VALUE,
-                "이미지_경로": MISSING_VALUE,
                 "방어구 등급": MISSING_VALUE,
                 "제조 비용": MISSING_VALUE,
                 "장착 요구 조건": MISSING_VALUE,
@@ -116,6 +114,8 @@ def empty_abnormality_schema(grade: str = "", source_url: str = "") -> dict:
                     "BLACK": MISSING_VALUE,
                     "PALE": MISSING_VALUE,
                 },
+                "이미지_URL": MISSING_VALUE,
+                "이미지_경로": MISSING_VALUE,
             },
         },
     }
@@ -155,24 +155,86 @@ def normalize_image_url(src: str) -> str:
     return src
 
 
-def extract_image_url_from_table(table) -> str:
-    """테이블에서 대표 이미지 URL을 추출합니다."""
-    candidates: list[str] = []
-    for img in table.find_all("img"):
-        raw_src = img.get("data-src") or img.get("src") or ""
-        url = normalize_image_url(raw_src)
-        if not url:
-            continue
-        if url.endswith(".svg") or "namu.wiki/w/" in url:
-            continue
-        candidates.append(url)
+def _parse_px(val: str | None) -> int | None:
+    if not val:
+        return None
+    m = re.search(r"(\d+)", str(val))
+    return int(m.group(1)) if m else None
 
-    return candidates[0] if candidates else ""
+
+def is_small_icon_img(img) -> bool:
+    """속성/등급/PE-Box 같은 작은 아이콘(45px 이하)인지 판별합니다."""
+    w = _parse_px(img.get("width"))
+    h = _parse_px(img.get("height"))
+    style = img.get("style") or ""
+    if w is None:
+        m_w = re.search(r"width\s*:\s*(\d+)px", style)
+        w = int(m_w.group(1)) if m_w else None
+    if h is None:
+        m_h = re.search(r"height\s*:\s*(\d+)px", style)
+        h = int(m_h.group(1)) if m_h else None
+
+    if (w is not None and w <= 45) or (h is not None and h <= 45):
+        return True
+    return False
+
+
+def get_valid_img_url(img) -> str:
+    """지연 로딩/아이콘/더미 이미지를 제외한 유효 이미지 URL을 반환합니다."""
+    raw_src = img.get("data-src") or img.get("src") or ""
+    url = normalize_image_url(raw_src)
+    if not url:
+        return ""
+    lower = url.lower()
+    if lower.endswith(".svg") or "namu.wiki/w/" in lower:
+        return ""
+    if is_small_icon_img(img):
+        return ""
+    return url
 
 
 def extract_abnormality_image_url(table) -> str:
-    """헤더 테이블에서 환상체 대표 이미지 URL을 추출합니다."""
-    return extract_image_url_from_table(table)
+    """헤더 테이블에서 아이콘을 제외하고 환상체 대표 이미지 URL을 추출합니다."""
+    primary: list[str] = []
+    fallback: list[str] = []
+
+    for tr in get_direct_rows(table):
+        for cell in tr.find_all(["th", "td"], recursive=False):
+            cell_text = clean_text(cell.get_text(" ", strip=True))
+            for img in cell.find_all("img"):
+                url = get_valid_img_url(img)
+                if not url:
+                    continue
+                if not cell_text or cell.get("rowspan"):
+                    primary.append(url)
+                else:
+                    fallback.append(url)
+
+    if primary:
+        return primary[0]
+    return fallback[0] if fallback else ""
+
+
+def extract_equipment_image_url(rows: list) -> str:
+    """특정 장비 섹션(행 목록)에서 아이콘을 제외하고 장비 본체 이미지 URL을 추출합니다."""
+    primary: list[str] = []
+    fallback: list[str] = []
+
+    for tr in rows:
+        for cell in tr.find_all(["th", "td"], recursive=False):
+            cell_text = clean_text(cell.get_text(" ", strip=True))
+            for img in cell.find_all("img"):
+                url = get_valid_img_url(img)
+                if not url:
+                    continue
+                if not cell_text or cell.get("rowspan"):
+                    primary.append(url)
+                else:
+                    fallback.append(url)
+
+    if primary:
+        return primary[0]
+    return fallback[0] if fallback else ""
 
 
 def download_image(context, img_url: str, save_dir: Path, filename_stem: str) -> str:
@@ -188,7 +250,6 @@ def download_image(context, img_url: str, save_dir: Path, filename_stem: str) ->
         path_ext = ".webp"
 
     target_path = save_dir / f"{safe_stem}{path_ext}"
-
     if target_path.exists() and target_path.stat().st_size > 0:
         return str(target_path)
 
@@ -495,6 +556,72 @@ def is_header_table(table) -> tuple[bool, str, str]:
     return True, name, code
 
 
+def parse_equipment_images(table, record: dict) -> None:
+    """장비 표를 GIFT / 무기 / 방어구 구간으로 나누어 각 섹션의 대표 이미지 URL을 추출합니다."""
+    rows = get_direct_rows(table)
+    if not rows:
+        return
+
+    t_text = clean_text(table.get_text(" ", strip=True))
+    has_gift = "E.G.O GIFT" in t_text or "착용 모습" in t_text
+    has_weapon = "무기 (E.G.O Weapon)" in t_text or "무기 등급" in t_text or "공격 속도" in t_text
+    has_suit = "방어구 (E.G.O Suit)" in t_text or "방어구 등급" in t_text or "속성 방어" in t_text
+
+    if not (has_gift or has_weapon or has_suit):
+        return
+
+    section_rows: dict[str, list] = {"gift": [], "weapon": [], "suit": []}
+
+    # 표 전체가 단일 장비 타입만 다루는 경우 초기 섹션 지정
+    active_count = sum([has_gift, has_weapon, has_suit])
+    current_sec: str | None = None
+    if active_count == 1:
+        if has_gift:
+            current_sec = "gift"
+        elif has_weapon:
+            current_sec = "weapon"
+        elif has_suit:
+            current_sec = "suit"
+
+    for tr in rows:
+        row_txt = clean_text(tr.get_text(" ", strip=True))
+        if "E.G.O GIFT" in row_txt:
+            current_sec = "gift"
+        elif "무기 (E.G.O Weapon)" in row_txt or "E.G.O Weapon" in row_txt:
+            current_sec = "weapon"
+        elif "방어구 (E.G.O Suit)" in row_txt or "E.G.O Suit" in row_txt:
+            current_sec = "suit"
+        elif current_sec is None:
+            if "착용 모습" in row_txt or "획득 확률" in row_txt or "흭득 확률" in row_txt:
+                current_sec = "gift"
+            elif "무기 등급" in row_txt or "공격 속도" in row_txt or "사거리" in row_txt:
+                current_sec = "weapon"
+            elif "방어구 등급" in row_txt or "속성 방어" in row_txt:
+                current_sec = "suit"
+
+        if current_sec:
+            section_rows[current_sec].append(tr)
+
+    gift = record["장비"]["E.G.O GIFT"]
+    weapon = record["장비"]["무기 (E.G.O Weapon)"]
+    suit = record["장비"]["방어구 (E.G.O Suit)"]
+
+    if section_rows["gift"] and not has_value(gift["이미지_URL"]):
+        url = extract_equipment_image_url(section_rows["gift"])
+        if url:
+            gift["이미지_URL"] = url
+
+    if section_rows["weapon"] and not has_value(weapon["이미지_URL"]):
+        url = extract_equipment_image_url(section_rows["weapon"])
+        if url:
+            weapon["이미지_URL"] = url
+
+    if section_rows["suit"] and not has_value(suit["이미지_URL"]):
+        url = extract_equipment_image_url(section_rows["suit"])
+        if url:
+            suit["이미지_URL"] = url
+
+
 def parse_table_into_record(table, record: dict) -> None:
     t_text = clean_text(table.get_text(" ", strip=True))
     if not t_text:
@@ -506,22 +633,7 @@ def parse_table_into_record(table, record: dict) -> None:
 
     has_weapon = "무기 (E.G.O Weapon)" in t_text or "공격 속도" in t_text or "사거리" in t_text
     has_suit = "방어구 (E.G.O Suit)" in t_text or "방어구 등급" in t_text or "속성 방어" in t_text
-    has_gift = "E.G.O GIFT" in t_text or "착용 모습" in t_text or "획득 확률" in t_text or "흭득 확률" in t_text
-
-    if has_weapon and not has_value(weapon["이미지_URL"]):
-        w_img = extract_image_url_from_table(table)
-        if w_img:
-            weapon["이미지_URL"] = w_img
-
-    if has_suit and not has_value(suit["이미지_URL"]):
-        s_img = extract_image_url_from_table(table)
-        if s_img:
-            suit["이미지_URL"] = s_img
-
-    if has_gift and not has_value(gift["이미지_URL"]):
-        g_img = extract_image_url_from_table(table)
-        if g_img:
-            gift["이미지_URL"] = g_img
+    has_gift = "E.G.O GIFT" in t_text or "착용 모습" in t_text
 
     parse_work_efficiency(table, record["작업 효율"])
 
@@ -530,6 +642,9 @@ def parse_table_into_record(table, record: dict) -> None:
 
     if has_suit:
         parse_resistances_from_table(table, suit["속성 방어"])
+
+    # 장비 이미지(기프트 / 무기 / 방어구) 구간별 추출
+    parse_equipment_images(table, record)
 
     for tr in get_direct_rows(table):
         cells = [
@@ -729,7 +844,20 @@ def launch_browser(p):
 
 def fetch_rendered_html(page, url: str) -> str:
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(3000)
+
+    # 지연 로딩(Lazy Loading) 장비 이미지를 모두 로드하기 위해 끝까지 스크롤
+    page.evaluate(
+        """
+        async () => {
+            for (let y = 0; y < document.body.scrollHeight; y += 800) {
+                window.scrollTo(0, y);
+                await new Promise(r => setTimeout(r, 120));
+            }
+        }
+        """
+    )
+    page.wait_for_timeout(1500)
     return page.content()
 
 
@@ -741,7 +869,7 @@ def save_json(path: Path, data: list[dict]) -> None:
 
 def crawl_lobotomy_abnormalities(
     grades: list[str] | None = None,
-    output_path: str = "data/lobotomy_abnormalities.json",
+    output_path: str = "output/lobotomy_abnormalities.json",
     skip_existing: bool = False,
     download_images: bool = True,
 ) -> list[dict]:
@@ -782,66 +910,28 @@ def crawl_lobotomy_abnormalities(
 
                 if download_images:
                     grade_img_dir = image_root_dir / grade
-                    weapon_img_dir = grade_img_dir / "weapons"
-                    suit_img_dir = grade_img_dir / "suits"
-                    gift_img_dir = grade_img_dir / "gifts"
-
                     for rec in grade_records:
-                        ab_name = rec["환상체 이름"]
+                        name = rec["환상체 이름"]
 
-                        img_url = rec.get("이미지_URL", "")
-                        if has_value(img_url):
-                            saved_path = download_image(
-                                context=context,
-                                img_url=img_url,
-                                save_dir=grade_img_dir,
-                                filename_stem=ab_name,
+                        # 1) 환상체 대표 이미지
+                        if has_value(rec.get("이미지_URL", "")):
+                            rec["이미지_경로"] = download_image(
+                                context, rec["이미지_URL"], grade_img_dir, name
                             )
-                            rec["이미지_경로"] = saved_path
-                            time.sleep(random.uniform(0.2, 0.5))
+                            time.sleep(random.uniform(0.15, 0.35))
 
-                        weapon = rec["장비"]["무기 (E.G.O Weapon)"]
-                        w_url = weapon.get("이미지_URL", "")
-                        if has_value(w_url):
-                            w_stem = (
-                                f"{ab_name}_{weapon['이름']}"
-                                if has_value(weapon.get("이름", ""))
-                                else f"{ab_name}_무기"
-                            )
-                            weapon["이미지_경로"] = download_image(
-                                context=context,
-                                img_url=w_url,
-                                save_dir=weapon_img_dir,
-                                filename_stem=w_stem,
-                            )
-                            time.sleep(random.uniform(0.2, 0.5))
-
-                        suit = rec["장비"]["방어구 (E.G.O Suit)"]
-                        s_url = suit.get("이미지_URL", "")
-                        if has_value(s_url):
-                            s_stem = (
-                                f"{ab_name}_{suit['이름']}"
-                                if has_value(suit.get("이름", ""))
-                                else f"{ab_name}_방어구"
-                            )
-                            suit["이미지_경로"] = download_image(
-                                context=context,
-                                img_url=s_url,
-                                save_dir=suit_img_dir,
-                                filename_stem=s_stem,
-                            )
-                            time.sleep(random.uniform(0.2, 0.5))
-
-                        gift = rec["장비"]["E.G.O GIFT"]
-                        g_url = gift.get("이미지_URL", "")
-                        if has_value(g_url):
-                            gift["이미지_경로"] = download_image(
-                                context=context,
-                                img_url=g_url,
-                                save_dir=gift_img_dir,
-                                filename_stem=f"{ab_name}_기프트",
-                            )
-                            time.sleep(random.uniform(0.2, 0.5))
+                        # 2) E.G.O GIFT / 무기 / 방어구 이미지
+                        equip_targets = [
+                            (rec["장비"]["E.G.O GIFT"], f"{name}_gift"),
+                            (rec["장비"]["무기 (E.G.O Weapon)"], f"{name}_weapon"),
+                            (rec["장비"]["방어구 (E.G.O Suit)"], f"{name}_suit"),
+                        ]
+                        for part_dict, stem in equip_targets:
+                            if has_value(part_dict.get("이미지_URL", "")):
+                                part_dict["이미지_경로"] = download_image(
+                                    context, part_dict["이미지_URL"], grade_img_dir, stem
+                                )
+                                time.sleep(random.uniform(0.15, 0.35))
 
                 save_json(grade_dir / f"{grade}.json", grade_records)
                 all_data.extend(grade_records)
