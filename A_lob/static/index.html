@@ -28,7 +28,6 @@
       align-items: start;
     }
 
-    /* 왼쪽 위: 안젤라 이미지만 표시 */
     .angela-only {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -44,7 +43,6 @@
       display: block;
     }
 
-    /* 오른쪽: 검색창 + 결과 영역 */
     .right-panel {
       display: flex;
       flex-direction: column;
@@ -111,7 +109,7 @@
 <body>
   <div class="layout">
     <div class="angela-only">
-      <img id="angelaImg" src="/static/images/angela_default.png" alt="안젤라" />
+      <img id="angelaImg" src="/static/images/Angela/angela_default.png" alt="안젤라" />
     </div>
 
     <div class="right-panel">
@@ -140,9 +138,9 @@
     const angelaImg = document.getElementById('angelaImg');
 
     const ANGELA_IMAGES = {
-      default: '/images/Angela/angela_default.png',
-      thinking: '/images/Angela/angela_thinking.png',
-      warning: '/images/Angela/angela_warning.png'
+      default: '/static/images/Angela/angela_default.png',
+      thinking: '/static/images/Angela/angela_thinking.png',
+      warning: '/static/images/Angela/angela_warning.png'
     };
 
     searchForm.addEventListener('submit', async (e) => {
@@ -165,6 +163,7 @@
         const data = await res.json();
         const answer = data.answer || '표시할 내용이 없습니다.';
         resultBox.textContent = answer;
+        resultBox.scrollTop = 0;
         statusText.textContent = '응답을 받았습니다.';
 
         angelaImg.src = (answer.includes('ALEPH') || answer.includes('탈출'))
@@ -173,6 +172,7 @@
       } catch (err) {
         statusText.textContent = '오류가 발생했습니다.';
         resultBox.textContent = `요청 처리 중 문제가 생겼습니다: ${err.message}`;
+        resultBox.scrollTop = 0;
         angelaImg.src = ANGELA_IMAGES.warning;
       } finally {
         submitBtn.disabled = false;
