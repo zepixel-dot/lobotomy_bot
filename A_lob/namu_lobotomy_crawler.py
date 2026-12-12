@@ -136,7 +136,6 @@ def clean_text(text: str) -> str:
 
 
 def sanitize_filename(name: str) -> str:
-    """Windows에서 사용할 수 없는 파일명 문자를 제거합니다."""
     cleaned = re.sub(r'[\\/:*?"<>|]', "_", name).strip()
     cleaned = cleaned.rstrip(". ")
     return cleaned or "unknown"
@@ -155,90 +154,83 @@ def normalize_image_url(src: str) -> str:
     return src
 
 
-def _parse_px(val: str | None) -> int | None:
+def _parse_int(val: str | None) -> int | None:
     if not val:
         return None
     m = re.search(r"(\d+)", str(val))
     return int(m.group(1)) if m else None
 
 
-def is_small_icon_img(img) -> bool:
-    """속성/등급/PE-Box 같은 작은 아이콘(45px 이하)인지 판별합니다."""
-    w = _parse_px(img.get("width"))
-    h = _parse_px(img.get("height"))
-    style = img.get("style") or ""
-    if w is None:
-        m_w = re.search(r"width\s*:\s*(\d+)px", style)
-        w = int(m_w.group(1)) if m_w else None
-    if h is None:
-        m_h = re.search(r"height\s*:\s*(\d+)px", style)
-        h = int(m_h.group(1)) if m_h else None
-
-    if (w is not None and w <= 45) or (h is not None and h <= 45):
-        return True
-    return False
-
-
-def get_valid_img_url(img) -> str:
-    """지연 로딩/아이콘/더미 이미지를 제외한 유효 이미지 URL을 반환합니다."""
-    raw_src = img.get("data-src") or img.get("src") or ""
+def get_valid_img_url(img, min_size: int = 35) -> tuple[str, int]:
+    """실제 로드된 이미지 URL과 면적(w*h)을 반환합니다. 작은 아이콘/SVG/더미는 제외합니다."""
+    raw_src = (
+        img.get("data-real-src")
+        or img.get("data-src")
+        or img.get("src")
+        or ""
+    )
     url = normalize_image_url(raw_src)
     if not url:
-        return ""
+        return "", 0
+
     lower = url.lower()
     if lower.endswith(".svg") or "namu.wiki/w/" in lower:
-        return ""
-    if is_small_icon_img(img):
-        return ""
-    return url
+        return "", 0
+
+    w = _parse_int(img.get("data-real-w")) or _parse_int(img.get("width"))
+    h = _parse_int(img.get("data-real-h")) or _parse_int(img.get("height"))
+
+    if (w is not None and w < min_size) or (h is not None and h < min_size):
+        return "", 0
+
+    area = (w or 100) * (h or 100)
+    return url, area
 
 
-def extract_abnormality_image_url(table) -> str:
-    """헤더 테이블에서 아이콘을 제외하고 환상체 대표 이미지 URL을 추출합니다."""
-    primary: list[str] = []
-    fallback: list[str] = []
-
-    for tr in get_direct_rows(table):
-        for cell in tr.find_all(["th", "td"], recursive=False):
-            cell_text = clean_text(cell.get_text(" ", strip=True))
-            for img in cell.find_all("img"):
-                url = get_valid_img_url(img)
-                if not url:
-                    continue
-                if not cell_text or cell.get("rowspan"):
-                    primary.append(url)
-                else:
-                    fallback.append(url)
-
-    if primary:
-        return primary[0]
-    return fallback[0] if fallback else ""
-
-
-def extract_equipment_image_url(rows: list) -> str:
-    """특정 장비 섹션(행 목록)에서 아이콘을 제외하고 장비 본체 이미지 URL을 추출합니다."""
-    primary: list[str] = []
-    fallback: list[str] = []
+def extract_best_image_from_rows(
+    rows: list,
+    exclude_urls: set[str] | None = None,
+    min_size: int = 35,
+) -> str:
+    """행 목록의 직접 셀에서 아이콘과 중복 URL을 제외하고 가장 큰 본체 이미지 URL을 반환합니다."""
+    exclude = exclude_urls or set()
+    primary: list[tuple[int, str]] = []
+    fallback: list[tuple[int, str]] = []
 
     for tr in rows:
         for cell in tr.find_all(["th", "td"], recursive=False):
+            if cell.find("table") is not None:
+                continue
             cell_text = clean_text(cell.get_text(" ", strip=True))
             for img in cell.find_all("img"):
-                url = get_valid_img_url(img)
-                if not url:
+                url, area = get_valid_img_url(img, min_size=min_size)
+                if not url or url in exclude:
                     continue
                 if not cell_text or cell.get("rowspan"):
-                    primary.append(url)
+                    primary.append((area, url))
                 else:
-                    fallback.append(url)
+                    fallback.append((area, url))
 
     if primary:
-        return primary[0]
-    return fallback[0] if fallback else ""
+        primary.sort(key=lambda x: x[0], reverse=True)
+        return primary[0][1]
+    if fallback:
+        fallback.sort(key=lambda x: x[0], reverse=True)
+        return fallback[0][1]
+    return ""
 
 
-def download_image(context, img_url: str, save_dir: Path, filename_stem: str) -> str:
-    """Playwright APIRequestContext로 이미지를 다운로드하고 저장 경로를 반환합니다."""
+def extract_abnormality_image_url(table) -> str:
+    return extract_best_image_from_rows(get_direct_rows(table), min_size=50)
+
+
+def download_image(
+    context,
+    img_url: str,
+    save_dir: Path,
+    filename_stem: str,
+    overwrite: bool = True,
+) -> str:
     if not has_value(img_url):
         return MISSING_VALUE
 
@@ -250,7 +242,7 @@ def download_image(context, img_url: str, save_dir: Path, filename_stem: str) ->
         path_ext = ".webp"
 
     target_path = save_dir / f"{safe_stem}{path_ext}"
-    if target_path.exists() and target_path.stat().st_size > 0:
+    if not overwrite and target_path.exists() and target_path.stat().st_size > 0:
         return str(target_path)
 
     try:
@@ -385,7 +377,6 @@ def extract_level_and_eff_from_segment(segment: list[str], w_type: str) -> tuple
 
 
 def parse_work_efficiency(table, work_eff_dict: dict) -> None:
-    """각 작업(본능/통찰/애착/억압) 하위에 '1단계'~'5단계' 딕셔너리 형태로 값을 채웁니다."""
     grid = build_table_grid(table)
     if not grid:
         return
@@ -557,7 +548,7 @@ def is_header_table(table) -> tuple[bool, str, str]:
 
 
 def parse_equipment_images(table, record: dict) -> None:
-    """장비 표를 GIFT / 무기 / 방어구 구간으로 나누어 각 섹션의 대표 이미지 URL을 추출합니다."""
+    """장비 표의 직접 셀만 대상으로 GIFT / 무기 / 방어구 이미지를 구간별로 분리 추출합니다."""
     rows = get_direct_rows(table)
     if not rows:
         return
@@ -572,7 +563,6 @@ def parse_equipment_images(table, record: dict) -> None:
 
     section_rows: dict[str, list] = {"gift": [], "weapon": [], "suit": []}
 
-    # 표 전체가 단일 장비 타입만 다루는 경우 초기 섹션 지정
     active_count = sum([has_gift, has_weapon, has_suit])
     current_sec: str | None = None
     if active_count == 1:
@@ -606,20 +596,34 @@ def parse_equipment_images(table, record: dict) -> None:
     weapon = record["장비"]["무기 (E.G.O Weapon)"]
     suit = record["장비"]["방어구 (E.G.O Suit)"]
 
+    used_urls = {
+        u
+        for u in [
+            record.get("이미지_URL", ""),
+            gift.get("이미지_URL", ""),
+            weapon.get("이미지_URL", ""),
+            suit.get("이미지_URL", ""),
+        ]
+        if has_value(u)
+    }
+
     if section_rows["gift"] and not has_value(gift["이미지_URL"]):
-        url = extract_equipment_image_url(section_rows["gift"])
+        url = extract_best_image_from_rows(section_rows["gift"], exclude_urls=used_urls, min_size=25)
         if url:
             gift["이미지_URL"] = url
+            used_urls.add(url)
 
     if section_rows["weapon"] and not has_value(weapon["이미지_URL"]):
-        url = extract_equipment_image_url(section_rows["weapon"])
+        url = extract_best_image_from_rows(section_rows["weapon"], exclude_urls=used_urls, min_size=35)
         if url:
             weapon["이미지_URL"] = url
+            used_urls.add(url)
 
     if section_rows["suit"] and not has_value(suit["이미지_URL"]):
-        url = extract_equipment_image_url(section_rows["suit"])
+        url = extract_best_image_from_rows(section_rows["suit"], exclude_urls=used_urls, min_size=35)
         if url:
             suit["이미지_URL"] = url
+            used_urls.add(url)
 
 
 def parse_table_into_record(table, record: dict) -> None:
@@ -643,7 +647,6 @@ def parse_table_into_record(table, record: dict) -> None:
     if has_suit:
         parse_resistances_from_table(table, suit["속성 방어"])
 
-    # 장비 이미지(기프트 / 무기 / 방어구) 구간별 추출
     parse_equipment_images(table, record)
 
     for tr in get_direct_rows(table):
@@ -724,7 +727,6 @@ def parse_table_into_record(table, record: dict) -> None:
 
 
 def extract_management_guide(table) -> dict[str, str]:
-    """환상체 관리 방법 표를 {'관리법 1': '...', '관리법 2': '...'} 딕셔너리로 추출합니다."""
     guides: dict[str, str] = {}
     for tr in get_direct_rows(table):
         cells = [clean_text(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
@@ -831,7 +833,6 @@ def parse_grade_page(html: str, grade: str, url: str) -> list[dict]:
 
 
 def launch_browser(p):
-    """방화벽 차단 우회를 위해 PC에 설치된 Chrome -> Edge -> 기본 Chromium 순으로 실행합니다."""
     for channel in ("chrome", "msedge"):
         try:
             print(f"[INFO] {channel} 브라우저 실행 시도 중...")
@@ -846,7 +847,7 @@ def fetch_rendered_html(page, url: str) -> str:
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_timeout(3000)
 
-    # 지연 로딩(Lazy Loading) 장비 이미지를 모두 로드하기 위해 끝까지 스크롤
+    # 지연 로딩 이미지를 모두 로드하기 위해 끝까지 스크롤
     page.evaluate(
         """
         async () => {
@@ -858,6 +859,20 @@ def fetch_rendered_html(page, url: str) -> str:
         """
     )
     page.wait_for_timeout(1500)
+
+    # 브라우저에서 실제 로드된 이미지 URL과 원본 크기를 DOM 속성에 기록
+    page.evaluate(
+        """
+        () => {
+            document.querySelectorAll('img').forEach(img => {
+                const realSrc = img.currentSrc || img.getAttribute('data-src') || img.getAttribute('src') || '';
+                if (realSrc) img.setAttribute('data-real-src', realSrc);
+                if (img.naturalWidth) img.setAttribute('data-real-w', String(img.naturalWidth));
+                if (img.naturalHeight) img.setAttribute('data-real-h', String(img.naturalHeight));
+            });
+        }
+        """
+    )
     return page.content()
 
 
@@ -869,9 +884,10 @@ def save_json(path: Path, data: list[dict]) -> None:
 
 def crawl_lobotomy_abnormalities(
     grades: list[str] | None = None,
-    output_path: str = "output/lobotomy_abnormalities.json",
+    output_path: str = "data/lobotomy_abnormalities.json",
     skip_existing: bool = False,
     download_images: bool = True,
+    overwrite_images: bool = True,
 ) -> list[dict]:
     target_grades = grades or GRADES
     out_file = Path(output_path)
@@ -913,14 +929,12 @@ def crawl_lobotomy_abnormalities(
                     for rec in grade_records:
                         name = rec["환상체 이름"]
 
-                        # 1) 환상체 대표 이미지
                         if has_value(rec.get("이미지_URL", "")):
                             rec["이미지_경로"] = download_image(
-                                context, rec["이미지_URL"], grade_img_dir, name
+                                context, rec["이미지_URL"], grade_img_dir, name, overwrite=overwrite_images
                             )
-                            time.sleep(random.uniform(0.15, 0.35))
+                            time.sleep(random.uniform(0.15, 0.3))
 
-                        # 2) E.G.O GIFT / 무기 / 방어구 이미지
                         equip_targets = [
                             (rec["장비"]["E.G.O GIFT"], f"{name}_gift"),
                             (rec["장비"]["무기 (E.G.O Weapon)"], f"{name}_weapon"),
@@ -929,9 +943,9 @@ def crawl_lobotomy_abnormalities(
                         for part_dict, stem in equip_targets:
                             if has_value(part_dict.get("이미지_URL", "")):
                                 part_dict["이미지_경로"] = download_image(
-                                    context, part_dict["이미지_URL"], grade_img_dir, stem
+                                    context, part_dict["이미지_URL"], grade_img_dir, stem, overwrite=overwrite_images
                                 )
-                                time.sleep(random.uniform(0.15, 0.35))
+                                time.sleep(random.uniform(0.15, 0.3))
 
                 save_json(grade_dir / f"{grade}.json", grade_records)
                 all_data.extend(grade_records)
@@ -948,4 +962,4 @@ def crawl_lobotomy_abnormalities(
 
 
 if __name__ == "__main__":
-    crawl_lobotomy_abnormalities(grades=GRADES, skip_existing=False, download_images=True)
+    crawl_lobotomy_abnormalities(grades=GRADES, skip_existing=False, download_images=True, overwrite_images=True)

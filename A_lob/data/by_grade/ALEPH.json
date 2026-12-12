@@ -4,8 +4,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "검열삭제",
     "식별 코드": "O-03-89",
-    "이미지_URL": "https://i.namu.wiki/i/IhcB0dwS53pqHE5GKJ4g4GUXOKl-t8A-aixVE9Rtos_gxyd9y3TAZZLPgfsU22XuBLaiV9yhOWHDkjS1fo_Afgi12z9lllha_25nREXfAPO3JBlKroFMshSextc-YHU8A_pBvfzJHrt_BO9gcvH2xA.webp",
-    "이미지_경로": "data\\images\\ALEPH\\검열삭제.webp",
+    "이미지_URL": "https://i.namu.wiki/i/kbs7GWd4tT17-jlkcXHl4pqzLkmvE9rD5isYlbOfiOS-yuR99mGVCiDTxmmEcD-KjlK-xkO_81RAUPU2CkT_zIYPodYq-ANxB-wgfN3G1v8TUl_NqkPPZtKGe0mbQK4GJccTWFg-QUprKfNPgnNc-Q.webp",
+    "이미지_경로": "output\\images\\ALEPH\\검열삭제.webp",
     "작업 중 피해량": "5~10",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -54,16 +54,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/N9VBRXDToP4k2G5M-cbiWylhdwnfLKHvzuwYFdxwaJA9x3JXfCdTWuAtjuPHSrpr1rCoVFRwsXJIkL2ybPpyAw.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\검열삭제_기프트.webp",
         "획득 확률": "3%",
         "착용 효과": "정신력 +10",
-        "착용 모습": "얼굴이 검열삭제 모자이크로 검열됨"
+        "착용 모습": "얼굴이 검열삭제 모자이크로 검열됨",
+        "이미지_URL": "https://i.namu.wiki/i/aC_W3VoBHRFwpnHZCRCOEbEHnwCyqfPo_rjsmayJ8OCXW5L44w8SJAJ9kX_bg9N_n3WU7FH2a-W2LyZJnFrtrA.webp",
+        "이미지_경로": "output\\images\\ALEPH\\검열삭제_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "검열삭제",
-        "이미지_URL": "https://i.namu.wiki/i/N9VBRXDToP4k2G5M-cbiWylhdwnfLKHvzuwYFdxwaJA9x3JXfCdTWuAtjuPHSrpr1rCoVFRwsXJIkL2ybPpyAw.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\검열삭제_검열삭제.webp",
         "공격 유형": "BLACK",
         "무기 등급": "ALEPH",
         "피해량": "15~30",
@@ -71,12 +69,12 @@
         "사거리": "근거리",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "용기 Ⅴ, 등급 Ⅴ",
-        "추가 효과": "피격 시 대미지의 40%만큼 회복"
+        "추가 효과": "피격 시 대미지의 40%만큼 회복",
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "정보 없음",
-        "이미지_URL": "정보 없음",
-        "이미지_경로": "정보 없음",
         "방어구 등급": "정보 없음",
         "제조 비용": "정보 없음",
         "장착 요구 조건": "정보 없음",
@@ -86,7 +84,9 @@
           "WHITE": "정보 없음",
           "BLACK": "정보 없음",
           "PALE": "정보 없음"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -95,8 +95,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "고요한 오케스트라",
     "식별 코드": "T-01-31",
-    "이미지_URL": "https://i.namu.wiki/i/GotDY_MXFUeUeB6NkZ7-pDUWGXmrsrtlPojDaejF97e7dT5HXqstNHCpIWZQK-fOSy2tZwVqchftkEDnq4AEhji3gTAdRVNDRgzZm6qTNSUgK8bjFBVbKoPlNLMlgobWfvRvTQBMVOVd7_RTT6XJgg.webp",
-    "이미지_경로": "data\\images\\ALEPH\\고요한 오케스트라.webp",
+    "이미지_URL": "https://i.namu.wiki/i/2q7raBU5KKPWtlKW5hcJ5DzXnS9-wMda9hxLkaxegxk7d4jErwhjgejFALxWyd0EyhUDUTnUCiVilfVl4RGzH1tXxiejXv1Fua_4a2b-A-kM88x6JAvaqD9blMIoq4sBHq9wAORL427fH1ZnnmvLVg.webp",
+    "이미지_경로": "output\\images\\ALEPH\\고요한 오케스트라.webp",
     "작업 중 피해량": "7~9",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -145,16 +145,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/_6IRnOZFMyNlGcT_U3ObIrVGsQ3RjHa1bcuAz5tE7RktEwwc5sx6xxaKi8mkMWtbB0AI2s27ofPIKZr1ws_Vbg.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\고요한 오케스트라_기프트.webp",
         "획득 확률": "1%",
         "착용 효과": "작업 성공률 +4, 작업 속도 +4, 해당 환상체의 방어구 장착 시 White 속성 공격 흡수",
-        "착용 모습": "음표 장식이 달린 모노클을 쓰고 있음"
+        "착용 모습": "음표 장식이 달린 모노클을 쓰고 있음",
+        "이미지_URL": "https://i.namu.wiki/i/SUUT2EufJwykxhCRM5JUu1W8Y_WpyOUVgBBHKNzEg9MR1uJLbTkCKJzBrJsPrN35MlreRJbQlG1Cu1fzaCp1Dw.webp",
+        "이미지_경로": "output\\images\\ALEPH\\고요한 오케스트라_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "다카포",
-        "이미지_URL": "https://i.namu.wiki/i/_6IRnOZFMyNlGcT_U3ObIrVGsQ3RjHa1bcuAz5tE7RktEwwc5sx6xxaKi8mkMWtbB0AI2s27ofPIKZr1ws_Vbg.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\고요한 오케스트라_다카포.webp",
         "공격 유형": "WHITE",
         "무기 등급": "ALEPH",
         "피해량": "4~5",
@@ -162,12 +160,12 @@
         "사거리": "보통",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "등급 Ⅴ, 지혜 Ⅴ",
-        "추가 효과": "없음"
+        "추가 효과": "없음",
+        "이미지_URL": "https://i.namu.wiki/i/DiVZtqRNKYfChaMYuVxUQ_nvKg3oYUBDyrXimkcrCVubu3V0TRN1r2IYL2yU3xC3ax-K1PpdSk0WBjaj_oCNRQ.webp",
+        "이미지_경로": "output\\images\\ALEPH\\고요한 오케스트라_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "다카포",
-        "이미지_URL": "https://i.namu.wiki/i/_6IRnOZFMyNlGcT_U3ObIrVGsQ3RjHa1bcuAz5tE7RktEwwc5sx6xxaKi8mkMWtbB0AI2s27ofPIKZr1ws_Vbg.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\고요한 오케스트라_다카포.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "120 PE-Box",
         "장착 요구 조건": "등급 Ⅴ, 지혜 Ⅴ",
@@ -177,7 +175,9 @@
           "WHITE": "내성(x0.2)",
           "BLACK": "견딤(x0.5)",
           "PALE": "약점(x1.5)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -186,8 +186,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "백야",
     "식별 코드": "T-03-46",
-    "이미지_URL": "https://i.namu.wiki/i/JAJfZ316n4NHx0Q1glH62Vz5ai1fIEan4tRSLoy33FZc5KdGZAfzAoKlqm-spQmJtiEofCHjidR6YW3SbnL6a5kZajmrjwByUnYvOPjsDvdEzTxPheBpZkHPjtqetGco37VTAgjV5nvbSRtqNf3NKA.webp",
-    "이미지_경로": "data\\images\\ALEPH\\백야.webp",
+    "이미지_URL": "https://i.namu.wiki/i/bQHFWkHl1i_rpKRwKid58c7xbIOX341wPW8Og41mhRI37oIpDUWacN4Yrj2kNNcsLOq_j_Z6ZGCCUiVC8M9lHAHAKZCKehwXXljE_ZFSeNTOILyXzoxEH_TShJXulrfaeAjdwkWze4S5u8aoUWN6fQ.webp",
+    "이미지_경로": "output\\images\\ALEPH\\백야.webp",
     "작업 중 피해량": "7~8",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -237,16 +237,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/EKW3CKSITs7FdSW1YgClhQ7Vc8sWqSO2w0BOTEKeUXbuE1wQKFjF2BT_g3VBGCyJuIoQyToEf3Y1I3jJ87AYGg.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\백야_기프트.webp",
         "획득 확률": "1%",
         "착용 효과": "체력 +10 정신력 +10 이동 속도 +10 공격 속도 +10",
-        "착용 모습": "등 뒤 왼쪽에 날개를 달고 있음"
+        "착용 모습": "등 뒤 왼쪽에 날개를 달고 있음",
+        "이미지_URL": "https://i.namu.wiki/i/Jml7h_bExahK5UM6P5yBrPqFVJEniCpNm8ztHV15DEZx_Fxdo-57k5qcYPPaY1KFDuwaGZ5BS1tj4huyoEOjGg.webp",
+        "이미지_경로": "output\\images\\ALEPH\\백야_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "실낙원",
-        "이미지_URL": "https://i.namu.wiki/i/EKW3CKSITs7FdSW1YgClhQ7Vc8sWqSO2w0BOTEKeUXbuE1wQKFjF2BT_g3VBGCyJuIoQyToEf3Y1I3jJ87AYGg.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\백야_실낙원.webp",
         "공격 유형": "PALE",
         "무기 등급": "ALEPH",
         "피해량": "22~28",
@@ -254,12 +252,12 @@
         "사거리": "초장거리",
         "제조 비용": "333 PE-Box",
         "장착 요구 조건": "용기 V, 지혜 V 절제 V, 정의 V 등급 V",
-        "추가 효과": "해당 무기 장착시 재생로에 의한 체력, 정신력 회복 불가능 일반 공격 시 공격 대상의 이동 속도 감소 및 공격 대상의 수에 비례하여 체력과 정신력 회복 특수 공격 시 일정 시간 동안 모든 공격 유형의 피해를 막아주는 보호막 생성"
+        "추가 효과": "해당 무기 장착시 재생로에 의한 체력, 정신력 회복 불가능 일반 공격 시 공격 대상의 이동 속도 감소 및 공격 대상의 수에 비례하여 체력과 정신력 회복 특수 공격 시 일정 시간 동안 모든 공격 유형의 피해를 막아주는 보호막 생성",
+        "이미지_URL": "https://i.namu.wiki/i/DUImwSK1lc7G9zhfvgvYfCD7I40K20IU0jg5WVWBH_1NreaYLLbMYVzcDEdMRdGz-Xl-Q1w1u-EjhHaxu8PHWQ.webp",
+        "이미지_경로": "output\\images\\ALEPH\\백야_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "실낙원",
-        "이미지_URL": "https://i.namu.wiki/i/EKW3CKSITs7FdSW1YgClhQ7Vc8sWqSO2w0BOTEKeUXbuE1wQKFjF2BT_g3VBGCyJuIoQyToEf3Y1I3jJ87AYGg.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\백야_실낙원.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "정보 없음",
         "장착 요구 조건": "용기 V, 지혜 V 절제 V, 정의 V 등급 V",
@@ -269,7 +267,9 @@
           "WHITE": "내성(x0.2)",
           "BLACK": "내성(x0.2)",
           "PALE": "내성(x0.2)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -278,8 +278,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "아무 것도 없는",
     "식별 코드": "O-06-20",
-    "이미지_URL": "https://i.namu.wiki/i/I55C7Edb1EZH8rIjeJkpHpvSjsLk4a9j_wvorf3gwHehlGPSLpQmST7MN3cVVT88et6wZ4-LUKO-LUKaxqBNpA.webp",
-    "이미지_경로": "data\\images\\ALEPH\\아무 것도 없는.webp",
+    "이미지_URL": "https://i.namu.wiki/i/LeCe51_tgWZztN2WFx7rrPqfMBsnK6E_r7-HhIOVyNLF2DwJlNJKvJOEl5AJdWFf5jdhc82khyF68CgAIhf9vQ.webp",
+    "이미지_경로": "output\\images\\ALEPH\\아무 것도 없는.webp",
     "작업 중 피해량": "6-9",
     "탈출 여부": "O",
     "클리포트 카운터": "1",
@@ -331,16 +331,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/u7nJfjXgaFqcEB-Gn73nWG8KScwxClvfUXrqXvMzYYBlem609B_H67oo1ZgStxFKhxcveckvuHyp05sVXVxZQw.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\아무 것도 없는_기프트.webp",
         "획득 확률": "1%",
         "착용 효과": "체력 +10, 체력 회복량 5% 증가",
-        "착용 모습": "뺨에 눈이 3개가 생김"
+        "착용 모습": "뺨에 눈이 3개가 생김",
+        "이미지_URL": "https://i.namu.wiki/i/uN40-JEVWVxouDn-P_iSjrTP8jnV2Fz4_j6RneDvMb_2JnAUTKmfBOgm43HnzLav-7SNWlmi3zoBswDo02JisA.webp",
+        "이미지_경로": "output\\images\\ALEPH\\아무 것도 없는_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "미미크리",
-        "이미지_URL": "https://i.namu.wiki/i/u7nJfjXgaFqcEB-Gn73nWG8KScwxClvfUXrqXvMzYYBlem609B_H67oo1ZgStxFKhxcveckvuHyp05sVXVxZQw.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\아무 것도 없는_미미크리.webp",
         "공격 유형": "RED",
         "무기 등급": "ALEPH",
         "피해량": "10~14",
@@ -348,12 +346,12 @@
         "사거리": "보통",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "용기 Ⅴ, 등급 Ⅴ",
-        "추가 효과": "공격 대상에게 준 피해의 25%만큼 체력 회복"
+        "추가 효과": "공격 대상에게 준 피해의 25%만큼 체력 회복",
+        "이미지_URL": "https://i.namu.wiki/i/fktUW1Qukqt5BQvpLvjQ6Upld5kTX4KZ2rjj3RaqNZqKxq_sAjrNgF-SN2lgibyez4Ugu-wyxUnxraZOV7p6BA.webp",
+        "이미지_경로": "output\\images\\ALEPH\\아무 것도 없는_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "미미크리",
-        "이미지_URL": "https://i.namu.wiki/i/u7nJfjXgaFqcEB-Gn73nWG8KScwxClvfUXrqXvMzYYBlem609B_H67oo1ZgStxFKhxcveckvuHyp05sVXVxZQw.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\아무 것도 없는_미미크리.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "120 PE-Box",
         "장착 요구 조건": "용기 Ⅴ, 등급 Ⅴ",
@@ -363,7 +361,9 @@
           "WHITE": "견딤(x0.5)",
           "BLACK": "견딤(x0.5)",
           "PALE": "보통(x1.0)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -372,8 +372,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "웃는 시체들의 산",
     "식별 코드": "T-01-75",
-    "이미지_URL": "https://i.namu.wiki/i/EiVnWMNG7rWMzRraq-vNTZcrzygnxs9j6vuDKKPYh0JVQ5tn45IFO0w9hZnXNH1A5ki1rpuU1yuFXWwxgJHAbsNADEsYFodIxc1CFMqfNQLZDlqtAyKJwYuGkEX6nYVLXBFcU_2TTJTWE251d6xDYA.webp",
-    "이미지_경로": "data\\images\\ALEPH\\웃는 시체들의 산.webp",
+    "이미지_URL": "https://i.namu.wiki/i/sWSp6M1VzKrK2rrpkATegZToeYytM1o5Pg_vFi-0Lq21N5kETbgjELeWHl_ZxggkYw1O7ZlQGIk_VP19s_vQj4Jhcz0I-hZDD0d6D9wDcOlAO5cWcgfSrI-o91Se7Laq2HN4tQ5VTiFwSt-1qozKAg.webp",
+    "이미지_경로": "output\\images\\ALEPH\\웃는 시체들의 산.webp",
     "작업 중 피해량": "6~8",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -425,16 +425,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/7kR6OG1pIE4xuE2COFvb66913vvx2nZLvy-tmtDJfUrcKolXh6tDY61ZroCUlJSwpXxhEYr44WnkY230-N2HLQ.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\웃는 시체들의 산_기프트.webp",
         "획득 확률": "1%",
         "착용 효과": "체력 +5, 정신력 +5",
-        "착용 모습": "가면을 쓰고 있음"
+        "착용 모습": "가면을 쓰고 있음",
+        "이미지_URL": "https://i.namu.wiki/i/8FZBqUDEg8Cfl6WV2G7Lcm-w5CcE3jH9IQYni6nxWu0m7k8C0bIK1EtHvSewuKXzpuwF96Zqer2ibse-P1SBOQ.webp",
+        "이미지_경로": "output\\images\\ALEPH\\웃는 시체들의 산_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "웃음",
-        "이미지_URL": "https://i.namu.wiki/i/7kR6OG1pIE4xuE2COFvb66913vvx2nZLvy-tmtDJfUrcKolXh6tDY61ZroCUlJSwpXxhEYr44WnkY230-N2HLQ.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\웃는 시체들의 산_웃음.webp",
         "공격 유형": "BLACK",
         "무기 등급": "ALEPH",
         "피해량": "12~18",
@@ -442,12 +440,12 @@
         "사거리": "보통",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "절제 V, 등급 V",
-        "추가 효과": "공격 대상의 HP가 0이 될 때마다 용기, 정의 3 상승 (최대 10회 중첩) 일반 공격 시, 공격 대상의 이동 속도 감소 특수 공격 시, 해당 구역에 있는 모든 적대 대상의 이동 속도 감소"
+        "추가 효과": "공격 대상의 HP가 0이 될 때마다 용기, 정의 3 상승 (최대 10회 중첩) 일반 공격 시, 공격 대상의 이동 속도 감소 특수 공격 시, 해당 구역에 있는 모든 적대 대상의 이동 속도 감소",
+        "이미지_URL": "https://i.namu.wiki/i/PTsJg2xpwFQmPIH65_ZP3qfSoRsMSfqg5PDRcyHAAUj-ZuOGYlHyziHESPUqssfErKNJux8vJRn3EhcyMyvXSQ.webp",
+        "이미지_경로": "output\\images\\ALEPH\\웃는 시체들의 산_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "웃음",
-        "이미지_URL": "https://i.namu.wiki/i/7kR6OG1pIE4xuE2COFvb66913vvx2nZLvy-tmtDJfUrcKolXh6tDY61ZroCUlJSwpXxhEYr44WnkY230-N2HLQ.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\웃는 시체들의 산_웃음.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "120 PE-Box",
         "장착 요구 조건": "절제 V, 등급 V",
@@ -457,7 +455,9 @@
           "WHITE": "견딤(x0.5)",
           "BLACK": "내성(x0.2)",
           "PALE": "보통(x1.0)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -466,8 +466,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "종말새",
     "식별 코드": "O-02-63",
-    "이미지_URL": "https://i.namu.wiki/i/Iv1WlEXoG2GUpAsH9k9uJ8cqpwjoV0DPuIp_RjU-xVs40ul9qhyuV5StGN5Av621d73QZ4K0go9kg8y78vA5sNG63I7VtV_NaXN2z62znsm_C3vtrUQP_gggaWGFBIaIEqstxYCVDnP8XzAQbjqlzg.webp",
-    "이미지_경로": "data\\images\\ALEPH\\종말새.webp",
+    "이미지_URL": "https://i.namu.wiki/i/ePNqRQgUzk3vrWiz1B41CUszAfVIuzlYFRhN50Ea6rPXtzRGC_aFL_PWlbQICakUPKPs7sxf2gyzh6gmCA3n2mWH9k_CxqYWm0eZM6sHIeyOI7-jZ2MIw8paloBDq0cZ46rUsCz-xRJBJDCe5onWTg.webp",
+    "이미지_경로": "output\\images\\ALEPH\\종말새.webp",
     "작업 중 피해량": "1~3",
     "탈출 여부": "O",
     "클리포트 카운터": "0",
@@ -516,16 +516,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/ZPZC2rEVBCUREiAVU3hrfRXbA7QWSf3ObaI1u4ozFEKCke6bizU4zXLxfkRmlfgDwfgePUoc8UQEUK7no3ovQA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\종말새_기프트.webp",
         "획득 확률": "정보 없음",
         "착용 효과": "체력 +7 정신력 +7 작업 성공률 +7 작업 속도 +7 이동 속도 +7 공격 속도 +7",
-        "착용 모습": "등 뒤에 날개를 달고 있음"
+        "착용 모습": "등 뒤에 날개를 달고 있음",
+        "이미지_URL": "https://i.namu.wiki/i/b388COj4Hwh36JhfUy7Am2zF2jcanMTh1kG9G8MlUkI2h6P7KUv9Vza7qdpVurkpwC0RGt4mauugAOzSrVc0bg.webp",
+        "이미지_경로": "output\\images\\ALEPH\\종말새_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "어두운 황혼을 지샌",
-        "이미지_URL": "https://i.namu.wiki/i/ZPZC2rEVBCUREiAVU3hrfRXbA7QWSf3ObaI1u4ozFEKCke6bizU4zXLxfkRmlfgDwfgePUoc8UQEUK7no3ovQA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\종말새_어두운 황혼을 지샌.webp",
         "공격 유형": "정보 없음",
         "무기 등급": "ALEPH",
         "피해량": "12~18",
@@ -533,12 +531,12 @@
         "사거리": "보통",
         "제조 비용": "직접 제압",
         "장착 요구 조건": "용기 EX, 지혜 EX 절제 EX, 정의 EX",
-        "추가 효과": "용기, 지혜, 절제, 정의 능력치가 110 이상인 직원 장착 가능 모든 피해 유형으로 공격 일정 시간마다 특수 공격 패턴으로 공격 해당 장비 장착 시 종말새가 등장하지 않음"
+        "추가 효과": "용기, 지혜, 절제, 정의 능력치가 110 이상인 직원 장착 가능 모든 피해 유형으로 공격 일정 시간마다 특수 공격 패턴으로 공격 해당 장비 장착 시 종말새가 등장하지 않음",
+        "이미지_URL": "https://i.namu.wiki/i/zifjIhHaQIvfRUE4aHok-vLBnDpV9okNQZLcB0bmYaRG07gE_5jxf1zQuEC1SyNrlzFXAH12PlIQ3D-W-eMxAQ.webp",
+        "이미지_경로": "output\\images\\ALEPH\\종말새_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "황혼",
-        "이미지_URL": "https://i.namu.wiki/i/ZPZC2rEVBCUREiAVU3hrfRXbA7QWSf3ObaI1u4ozFEKCke6bizU4zXLxfkRmlfgDwfgePUoc8UQEUK7no3ovQA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\종말새_황혼.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "직접 제압",
         "장착 요구 조건": "용기 EX, 지혜 EX 절제 EX, 정의 EX",
@@ -548,7 +546,9 @@
           "WHITE": "내성(x0.3)",
           "BLACK": "내성(x0.3)",
           "PALE": "견딤(x0.5)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -557,8 +557,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "푸른 별",
     "식별 코드": "O-03-93",
-    "이미지_URL": "https://i.namu.wiki/i/Nj9OL1U4BeI3kdmCm0kXaXxQzi4IMMnNiKN7MKGMkF9vrbdtLLnB3_pKViPzfC2R_GySBTKboxteMj3YggOHYskWKjuFZkz5-I9noqP5pj4XhECqJd2-xdi00-SwzKcEzrfHvLPAyEWNc8mBt0Xg_A.webp",
-    "이미지_경로": "data\\images\\ALEPH\\푸른 별.webp",
+    "이미지_URL": "https://i.namu.wiki/i/9vQBaD_gfSJEG4R7xwPJN4WlNPm68fuQ2Xo8hR6qHcvY8QfQOcQSwPUXbWgT21udY3TQe1jkLVq6tZlgr9t-MhLTqUCPq-o3OOd1n5DG3Au2DHVvtc_siIpX3nsNmE1i1zOvrY3vyDnYpWNBA-kjRA.webp",
+    "이미지_경로": "output\\images\\ALEPH\\푸른 별.webp",
     "작업 중 피해량": "6~9",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -609,16 +609,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/U2Hukx-EFAqa7YBoEMnFOVErTkuvpCItCqy8vJjmWiv3X8OPQBV1vFgU13bIeXn8hEnhWT2jmfiLs4lnj_CqlA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\푸른 별_기프트.webp",
         "획득 확률": "2%",
         "착용 효과": "이동 속도 +10",
-        "착용 모습": "안대를 착용하게 됨"
+        "착용 모습": "안대를 착용하게 됨",
+        "이미지_URL": "https://i.namu.wiki/i/FOXj-vt5c1A71__11s4tEDcBVQkrkgWBMN0lkkkTxKUW6A5VuiN5tG9p2MVF7I74N4W-bfE_dz8sohxS_V8uyw.webp",
+        "이미지_경로": "output\\images\\ALEPH\\푸른 별_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "별의 소리",
-        "이미지_URL": "https://i.namu.wiki/i/U2Hukx-EFAqa7YBoEMnFOVErTkuvpCItCqy8vJjmWiv3X8OPQBV1vFgU13bIeXn8hEnhWT2jmfiLs4lnj_CqlA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\푸른 별_별의 소리.webp",
         "공격 유형": "WHITE",
         "무기 등급": "ALEPH",
         "피해량": "8~12",
@@ -626,12 +624,12 @@
         "사거리": "초장거리",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "등급 Ⅴ, 지혜 Ⅴ, 절제 Ⅴ",
-        "추가 효과": "직원의 현재 정신력에 따라 공격력 변화"
+        "추가 효과": "직원의 현재 정신력에 따라 공격력 변화",
+        "이미지_URL": "https://i.namu.wiki/i/4DCAWqU7ePw7TvLplVF0o9kg35nHyiI6d5RPlKjHLfhutmLhyN6s6LxiiUjzy8XW6EptlpGiLDtSACOr1Q7UjQ.webp",
+        "이미지_경로": "output\\images\\ALEPH\\푸른 별_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "별의 소리",
-        "이미지_URL": "https://i.namu.wiki/i/U2Hukx-EFAqa7YBoEMnFOVErTkuvpCItCqy8vJjmWiv3X8OPQBV1vFgU13bIeXn8hEnhWT2jmfiLs4lnj_CqlA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\푸른 별_별의 소리.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "150 PE-Box",
         "장착 요구 조건": "등급 Ⅴ, 지혜 Ⅴ, 절제 Ⅴ",
@@ -641,7 +639,9 @@
           "WHITE": "내성(x0.4)",
           "BLACK": "내성(x0.4)",
           "PALE": "보통(x1.0)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -650,8 +650,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "검은 군단",
     "식별 코드": "D-01-106",
-    "이미지_URL": "https://i.namu.wiki/i/BhLw5g5tSqDpG0ONlTgvaWqV-ftnBGgC2WQQhVuh4AEg3goJov4D2ul2WCtljfAWla-KDXNNM8yQgsixwhDz_0OCRqZbFfQTidcbKmj42pbpAe2upwfs8JzmLUDs2kHKgjoUD7NRkFSfmkHrEYAVyg.webp",
-    "이미지_경로": "data\\images\\ALEPH\\검은 군단.webp",
+    "이미지_URL": "https://i.namu.wiki/i/vMf9n9v3WaSuazcBHumywHTnfJBgdfuedhpERDCFhFxBB_RAS9epND9hL473RrixUVGUgkre-ghmoSYa5vxNau2ImfYC2KOWIi9z1gR9ftw8ikYMQhutxyGd5WBGv_FTsGzwO7wcpfE2TKofOLYZ_w.webp",
+    "이미지_경로": "output\\images\\ALEPH\\검은 군단.webp",
     "작업 중 피해량": "7~9",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -703,16 +703,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/sNguAdrvTXTUW1iNdr3uAZYQOfygOcQ5hrmCI9eYvjr0bOA63mz1emBi4kCNY2FohmqJt_fdAjwDDfqi0Dn5RQ.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\검은 군단_기프트.webp",
         "획득 확률": "1%",
         "착용 효과": "정신력+5, 공격 속도+5, 해당 환상체의 방어구 장착 시 해당 환상체 무기의 공격력 15% 상승",
-        "착용 모습": "분홍색 헬멧을 쓰고 있음"
+        "착용 모습": "분홍색 헬멧을 쓰고 있음",
+        "이미지_URL": "https://i.namu.wiki/i/yamUI-ul3uPXlly5HQkLkxWROgsw540ag4bmSPzMzpDoXp_EzL2a1iVVxpYBA27IEjDR1qJz2q4QKLyXmA8ATA.webp",
+        "이미지_경로": "output\\images\\ALEPH\\검은 군단_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "분홍",
-        "이미지_URL": "https://i.namu.wiki/i/sNguAdrvTXTUW1iNdr3uAZYQOfygOcQ5hrmCI9eYvjr0bOA63mz1emBi4kCNY2FohmqJt_fdAjwDDfqi0Dn5RQ.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\검은 군단_분홍.webp",
         "공격 유형": "WHITE",
         "무기 등급": "ALEPH",
         "피해량": "20~24",
@@ -720,12 +718,12 @@
         "사거리": "초장거리",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "등급 Ⅴ, 지혜 Ⅴ",
-        "추가 효과": "없음"
+        "추가 효과": "없음",
+        "이미지_URL": "https://i.namu.wiki/i/D4V4zrkxc2JKhvAJceBqHIBrf2xFmh9wn_ucQLH4HkRGZ0iXcJBtpZa3x_92uZjr70AOpG0BKUbZOfviJIDfnw.webp",
+        "이미지_경로": "output\\images\\ALEPH\\검은 군단_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "분홍",
-        "이미지_URL": "https://i.namu.wiki/i/sNguAdrvTXTUW1iNdr3uAZYQOfygOcQ5hrmCI9eYvjr0bOA63mz1emBi4kCNY2FohmqJt_fdAjwDDfqi0Dn5RQ.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\검은 군단_분홍.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "120 PE-Box",
         "장착 요구 조건": "등급 Ⅴ, 지혜 Ⅴ",
@@ -735,7 +733,9 @@
           "WHITE": "내성(x0.3)",
           "BLACK": "내성(x0.4)",
           "PALE": "보통(x1.0)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   },
@@ -744,8 +744,8 @@
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ALEPH%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "녹아내리는 사랑",
     "식별 코드": "D-03-109",
-    "이미지_URL": "https://i.namu.wiki/i/JS_x_ra9fFn776MxSLDuIpFt2kIAkgRHQPsCZbqGadzDjk-Hc-Zqn_Wpb-HHvKwAZCp23uXHBkTriZSHUb2g45KuOKj_Ro-lMrgUmIB4IV50JuKEgPDn9hYi8mj1DBKaBffrhUq66bLYGtHUnmaPNA.webp",
-    "이미지_경로": "data\\images\\ALEPH\\녹아내리는 사랑.webp",
+    "이미지_URL": "https://i.namu.wiki/i/FA3CVE2f7lIq8jeQoQhq4Tc2m4GKmqbt2-1LwU9B8Apl4LkjNeGZ-0moTBr_MyJ5CoVdCNpKxKjviGYZ2yfcTRtfotNvTQv5MpDyn9bU_RoaY1HOgbrdfd_ArofodJGvyOagJBUdKob_UQ8YARuHcA.webp",
+    "이미지_경로": "output\\images\\ALEPH\\녹아내리는 사랑.webp",
     "작업 중 피해량": "4~10",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -797,16 +797,14 @@
     },
     "장비": {
       "E.G.O GIFT": {
-        "이미지_URL": "https://i.namu.wiki/i/9EjxOA9cSBlU20njQEh9v0ZZpP_ZZxmVjUE-73MwoNf4Nx-R_Lzi5aDot-iTDrZjoPNO07rtuErP-BJZOTSObA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\gifts\\녹아내리는 사랑_기프트.webp",
         "획득 확률": "1%",
         "착용 효과": "체력 +5 정신력 +10 작업 성공률 -5 작업 속도 -5",
-        "착용 모습": "머리 위에 달고 있다"
+        "착용 모습": "머리 위에 달고 있다",
+        "이미지_URL": "https://i.namu.wiki/i/TrPUjPyryaeszUyBz1UgoVkIBm_xlKaENDFuGsjfuoTAvG1D_5GGTQNeCEvXmOhgnKAyJOoE-2ZW5MgEq5vW-g.webp",
+        "이미지_경로": "output\\images\\ALEPH\\녹아내리는 사랑_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "사랑",
-        "이미지_URL": "https://i.namu.wiki/i/9EjxOA9cSBlU20njQEh9v0ZZpP_ZZxmVjUE-73MwoNf4Nx-R_Lzi5aDot-iTDrZjoPNO07rtuErP-BJZOTSObA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\weapons\\녹아내리는 사랑_사랑.webp",
         "공격 유형": "BLACK",
         "무기 등급": "ALEPH",
         "피해량": "22-44",
@@ -814,12 +812,12 @@
         "사거리": "장거리",
         "제조 비용": "222 PE-Box",
         "장착 요구 조건": "용기 V, 등급 V",
-        "추가 효과": "해당 무기에 맞은 상대의 이동 속도 3초간 30% 감소 해당 무기에 맞은 대상에게 일정 시간 동안 추가적인 B 피해"
+        "추가 효과": "해당 무기에 맞은 상대의 이동 속도 3초간 30% 감소 해당 무기에 맞은 대상에게 일정 시간 동안 추가적인 B 피해",
+        "이미지_URL": "https://i.namu.wiki/i/VBtx7M4HUzQKHr7R_O5S2kXNNcfF1nW2KI-IJ8h3a4Z9JhGz6wEz9qZJQeiYFzA_4c6eCvMaXJzbccz2-N2VCg.webp",
+        "이미지_경로": "output\\images\\ALEPH\\녹아내리는 사랑_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "사랑",
-        "이미지_URL": "https://i.namu.wiki/i/9EjxOA9cSBlU20njQEh9v0ZZpP_ZZxmVjUE-73MwoNf4Nx-R_Lzi5aDot-iTDrZjoPNO07rtuErP-BJZOTSObA.webp",
-        "이미지_경로": "data\\images\\ALEPH\\suits\\녹아내리는 사랑_사랑.webp",
         "방어구 등급": "ALEPH",
         "제조 비용": "120 PE-Box",
         "장착 요구 조건": "정보 없음",
@@ -829,7 +827,9 @@
           "WHITE": "견딤(x0.6)",
           "BLACK": "내성(x0.3)",
           "PALE": "보통(x1.0)"
-        }
+        },
+        "이미지_URL": "정보 없음",
+        "이미지_경로": "정보 없음"
       }
     }
   }
