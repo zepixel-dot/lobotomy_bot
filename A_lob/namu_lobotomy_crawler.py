@@ -13,6 +13,7 @@ ROOT_URL = "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%
 GRADES = ["ZAYIN", "TETH", "HE", "WAW", "ALEPH"]
 RISKS = ["RED", "WHITE", "BLACK", "PALE"]
 WORK_TYPES = ["본능", "통찰", "애착", "억압"]
+TOOL_TYPES = ["단발형", "장착형", "지속형"]
 MISSING_VALUE = "정보 없음"
 
 UNRELEASED_KEYWORDS = [
@@ -48,7 +49,7 @@ SECTION_OR_LABEL_WORDS = {
     "최대 제조 가능 수량", "장착 요구 조건", "추가 효과", "속성 방어",
     "작업 효율", "탈출 시 방어 유형", "이름", "세부설명", "장비",
     "E.G.O GIFT", "무기 (E.G.O Weapon)", "방어구 (E.G.O Suit)",
-    "위험 등급", "기분 구간",
+    "위험 등급", "기분 구간", "유형", "도구 유형", "사용 방법",
 }
 
 
@@ -58,6 +59,7 @@ def empty_work_levels() -> dict[str, str]:
 
 def empty_abnormality_schema(grade: str = "", source_url: str = "") -> dict:
     return {
+        "분류": "일반",
         "등급": grade or MISSING_VALUE,
         "출처_URL": source_url or MISSING_VALUE,
         "환상체 이름": MISSING_VALUE,
@@ -118,6 +120,20 @@ def empty_abnormality_schema(grade: str = "", source_url: str = "") -> dict:
                 "이미지_경로": MISSING_VALUE,
             },
         },
+    }
+
+
+def empty_tool_abnormality_schema(grade: str = "", source_url: str = "") -> dict:
+    return {
+        "분류": "도구형",
+        "등급": grade or MISSING_VALUE,
+        "출처_URL": source_url or MISSING_VALUE,
+        "환상체 이름": MISSING_VALUE,
+        "식별 코드": MISSING_VALUE,
+        "도구 유형": MISSING_VALUE,
+        "이미지_URL": MISSING_VALUE,
+        "이미지_경로": MISSING_VALUE,
+        "사용 방법 및 효과": [],
     }
 
 
@@ -547,6 +563,150 @@ def is_header_table(table) -> tuple[bool, str, str]:
     return True, name, code
 
 
+def is_tool_header_table(table) -> tuple[bool, str, str, str]:
+    """도구형 환상체 기본 정보 표인지 판별하고 (여부, 이름, 식별코드, 도구유형)을 반환합니다."""
+    t_text = clean_text(table.get_text(" ", strip=True))
+    if not t_text:
+        return False, "", "", ""
+
+    if any(
+        bad in t_text
+        for bad in ["환상체 관리 방법", "환상체 기록", "환상체 작업 로그", "보기 · 닫기"]
+    ):
+        return False, "", "", ""
+
+    cell_texts = {
+        clean_text(c.get_text(" ", strip=True))
+        for tr in get_direct_rows(table)
+        for c in tr.find_all(["th", "td"], recursive=False)
+    }
+    if "식별 코드" not in cell_texts:
+        return False, "", "", ""
+
+    if {"최대 E-Box", "작업 중 피해량", "탈출 여부", "클리포트 카운터"} & cell_texts:
+        return False, "", "", ""
+
+    code_m = re.search(
+        r"식별\s*코드\s*([A-Za-z0-9_\-!.?\s]+?)(?=\s+유형|\s+도구\s*유형|\s+위험\s*등급|\s+단발형|\s+장착형|\s+지속형|$)",
+        t_text,
+    )
+    code = clean_text(code_m.group(1)) if code_m else ""
+
+    head = clean_text(re.split(r"위험\s*등급|식별\s*코드|도구\s*유형|유형", t_text)[0])
+    name = re.sub(r"\s*\([^)]*\)\s*$", "", head).strip() if head and len(head) <= 80 else ""
+
+    tool_type = ""
+    for tt in TOOL_TYPES:
+        if tt in t_text:
+            tool_type = tt
+            break
+
+    return True, name, code, tool_type
+
+
+def parse_tool_table_into_record(
+    table,
+    record: dict,
+    usage_list: list[str],
+) -> None:
+    """도구형 환상체의 기본 정보 및 사용법만 추출합니다 (기록 제외)."""
+    if table.find("table") is not None:
+        return
+
+    rows = get_direct_rows(table)
+    if not rows:
+        return
+
+    t_text = clean_text(table.get_text(" ", strip=True))
+    is_log_table = "환상체 기록" in t_text or "관찰 기록" in t_text
+    is_usage_table = any(
+        kw in t_text for kw in ["사용 방법", "사용법", "도구 사용", "관리 방법", "효과"]
+    )
+
+    # 기록만 있는 표는 건너뜀
+    if is_log_table and not is_usage_table:
+        return
+
+    mode: str | None = "usage" if is_usage_table else None
+    level_col: int | None = None
+    usage_col: int | None = None
+
+    for tr in rows:
+        raw_cells = [
+            get_cell_text_with_img_alt(c)
+            for c in tr.find_all(["th", "td"], recursive=False)
+        ]
+        cells = [c for c in raw_cells if c]
+        if not cells:
+            continue
+
+        # 1) [관찰 레벨 | 기록 | 사용법] 헤더 행 감지
+        has_log_hdr = any("기록" in c for c in raw_cells)
+        has_usage_hdr = any("사용법" in c or "사용 방법" in c for c in raw_cells)
+        if has_log_hdr and has_usage_hdr and len(raw_cells) >= 3:
+            for idx, c in enumerate(raw_cells):
+                if "관찰" in c or "레벨" in c:
+                    level_col = idx
+                elif "사용법" in c or "사용 방법" in c:
+                    usage_col = idx
+            continue
+
+        # 2) 3열 구조에서 '사용법' 열만 추출
+        if usage_col is not None:
+            lvl = raw_cells[level_col] if (level_col is not None and level_col < len(raw_cells)) else ""
+            usage_txt = raw_cells[usage_col] if usage_col < len(raw_cells) else ""
+
+            if usage_txt and not is_label_or_section(usage_txt):
+                usage_entry = f"{lvl}: {usage_txt}" if lvl else usage_txt
+                if usage_entry not in usage_list:
+                    usage_list.append(usage_entry)
+            continue
+
+        row_joined = clean_text(" ".join(cells))
+
+        # 3) 1열 구조 처리 (기록 섹션은 무시)
+        if len(cells) == 1:
+            if any(kw in row_joined for kw in ["도구형 환상체 기록", "환상체 기록", "관찰 기록"]):
+                mode = "skip"
+                continue
+            if any(kw in row_joined for kw in ["사용 방법", "사용법", "도구 사용", "환상체 관리 방법"]):
+                mode = "usage"
+                continue
+
+            if mode == "usage" and not is_label_or_section(row_joined) and len(row_joined) >= 4:
+                if row_joined not in usage_list:
+                    usage_list.append(row_joined)
+            continue
+
+        # 4) 기본 정보(식별 코드, 이름, 도구 유형) 추출
+        for i in range(len(cells) - 1):
+            label = cells[i]
+            val = cells[i + 1]
+            if is_label_or_section(val):
+                continue
+
+            if label == "식별 코드" and not has_value(record["식별 코드"]):
+                record["식별 코드"] = val
+            elif label in ("환상체 이름", "이름") and not has_value(record["환상체 이름"]):
+                record["환상체 이름"] = re.sub(r"\s*\([^)]*\)\s*$", "", val).strip()
+            elif label in ("유형", "도구 유형") and not has_value(record["도구 유형"]):
+                record["도구 유형"] = val
+
+        # 5) 2열 구조 사용법 행 처리
+        if mode == "skip":
+            continue
+
+        head, body = cells[0], clean_text(" ".join(cells[1:]))
+        if head in ("식별 코드", "환상체 이름", "이름", "유형", "도구 유형", "위험 등급"):
+            continue
+        if not body or is_label_or_section(body):
+            continue
+
+        if mode == "usage" or re.match(r"^(?:관리법|사용법|사용\s*방법|효과)", head):
+            entry = f"{head}: {body}" if head else body
+            if entry not in usage_list:
+                usage_list.append(entry)
+
 def parse_equipment_images(table, record: dict) -> None:
     """장비 표의 직접 셀만 대상으로 GIFT / 무기 / 방어구 이미지를 구간별로 분리 추출합니다."""
     rows = get_direct_rows(table)
@@ -731,7 +891,7 @@ def extract_management_guide(table) -> dict[str, str]:
     for tr in get_direct_rows(table):
         cells = [clean_text(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
         cells = [c for c in cells if c]
-        if len(cells) >= 2 and re.match(r"^관리법\s*\d+", cells[0]):
+        if len(cells) >= 2 and re.match(r"^(?:관리법|사용법|사용\s*방법)\s*\d*", cells[0]):
             key = re.sub(r"\s+", " ", cells[0]).strip()
             val = clean_text(" ".join(cells[1:]))
             if val and key not in guides:
@@ -741,7 +901,7 @@ def extract_management_guide(table) -> dict[str, str]:
         return guides
 
     t_text = clean_text(table.get_text(" ", strip=True))
-    for m in re.finditer(r"(관리법\s*\d+)\s*[:：]?\s*(.+?)(?=(?:관리법\s*\d+)|$)", t_text):
+    for m in re.finditer(r"((?:관리법|사용법)\s*\d+)\s*[:：]?\s*(.+?)(?=(?:(?:관리법|사용법)\s*\d+)|$)", t_text):
         key = re.sub(r"\s+", " ", m.group(1)).strip()
         val = clean_text(m.group(2))
         if val and key not in guides:
@@ -755,29 +915,39 @@ def parse_grade_page(html: str, grade: str, url: str) -> list[dict]:
     records: list[dict] = []
     current_record: dict | None = None
     skip_section = False
+    in_tool_section = False
     guide_dict: dict[str, str] = {}
+    tool_usage_list: list[str] = []
 
     def finalize():
-        nonlocal current_record, skip_section, guide_dict
+        nonlocal current_record, skip_section, guide_dict, tool_usage_list
         if current_record is not None and not skip_section:
             if has_value(current_record.get("환상체 이름", "")) and not is_unreleased_abnormality(
                 current_record.get("환상체 이름", ""),
                 current_record.get("식별 코드", ""),
                 current_record.get("탈출 여부", ""),
             ):
-                current_record["환상체 관리 방법"] = guide_dict if guide_dict else MISSING_VALUE
+                if current_record.get("분류") == "도구형":
+                    current_record["사용 방법 및 효과"] = tool_usage_list if tool_usage_list else MISSING_VALUE
+                else:
+                    current_record["환상체 관리 방법"] = guide_dict if guide_dict else MISSING_VALUE
                 records.append(current_record)
         current_record = None
         skip_section = False
         guide_dict = {}
+        tool_usage_list = []
 
     root = soup.find("article") or soup.body or soup
     for el in root.find_all(["h1", "h2", "h3", "h4", "table"]):
         if el.name in ("h1", "h2", "h3", "h4"):
             h_text = clean_text(el.get_text(" ", strip=True))
-            if is_unreleased_abnormality(h_text) or "도구형" in h_text:
+            if is_unreleased_abnormality(h_text):
                 finalize()
                 skip_section = True
+            elif "도구형" in h_text:
+                finalize()
+                in_tool_section = True
+                skip_section = False
             continue
 
         if el.name == "table":
@@ -785,9 +955,11 @@ def parse_grade_page(html: str, grade: str, url: str) -> list[dict]:
             if not t_text:
                 continue
 
+            # 1) 일반 환상체 헤더 테이블 확인
             is_hdr, p_name, p_code = is_header_table(el)
             if is_hdr:
                 finalize()
+                in_tool_section = False
                 if is_unreleased_abnormality(p_name, p_code, t_text[:150]):
                     skip_section = True
                     continue
@@ -813,20 +985,50 @@ def parse_grade_page(html: str, grade: str, url: str) -> list[dict]:
                     skip_section = True
                 continue
 
+            # 2) 도구형 환상체 헤더 테이블 확인
+            is_tool_hdr, t_name, t_code, t_type = is_tool_header_table(el)
+            if is_tool_hdr:
+                finalize()
+                in_tool_section = True
+                if is_unreleased_abnormality(t_name, t_code, t_text[:150]):
+                    skip_section = True
+                    continue
+
+                current_record = empty_tool_abnormality_schema(grade=grade, source_url=url)
+                if t_name:
+                    current_record["환상체 이름"] = t_name
+                if t_code:
+                    current_record["식별 코드"] = t_code
+                if t_type:
+                    current_record["도구 유형"] = t_type
+
+                img_url = extract_abnormality_image_url(el)
+                if img_url:
+                    current_record["이미지_URL"] = img_url
+
+                parse_tool_table_into_record(el, current_record, tool_usage_list)
+                continue
+
             if skip_section or current_record is None:
                 continue
 
-            if "환상체 관리 방법" in t_text or re.search(r"관리법\s*1\b", t_text):
-                if el.find("table") is not None:
+            # 3) 본문 테이블 처리 (도구형 vs 일반)
+            if current_record.get("분류") == "도구형" or in_tool_section:
+                if "환상체 작업 로그" in t_text:
                     continue
-                extracted = extract_management_guide(el)
-                for k, v in extracted.items():
-                    if k not in guide_dict:
-                        guide_dict[k] = v
-            elif "환상체 기록" in t_text or "관찰 레벨" in t_text or "환상체 작업 로그" in t_text:
-                continue
+                parse_tool_table_into_record(el, current_record, tool_usage_list)
             else:
-                parse_table_into_record(el, current_record)
+                if "환상체 관리 방법" in t_text or re.search(r"관리법\s*1\b", t_text):
+                    if el.find("table") is not None:
+                        continue
+                    extracted = extract_management_guide(el)
+                    for k, v in extracted.items():
+                        if k not in guide_dict:
+                            guide_dict[k] = v
+                elif "환상체 기록" in t_text or "관찰 레벨" in t_text or "환상체 작업 로그" in t_text:
+                    continue
+                else:
+                    parse_table_into_record(el, current_record)
 
     finalize()
     return records
@@ -922,7 +1124,8 @@ def crawl_lobotomy_abnormalities(
                 print(f"[INFO] ({idx}/{len(to_fetch)}) {grade} 등급 수집 중: {grade_url}")
                 html = fetch_rendered_html(page, grade_url)
                 grade_records = parse_grade_page(html, grade=grade, url=grade_url)
-                print(f"[INFO] {grade} 등급에서 {len(grade_records)}건 추출")
+                tool_cnt = sum(1 for r in grade_records if r.get("분류") == "도구형")
+                print(f"[INFO] {grade} 등급에서 총 {len(grade_records)}건 추출 (도구형 {tool_cnt}건 포함)")
 
                 if download_images:
                     grade_img_dir = image_root_dir / grade
@@ -935,17 +1138,19 @@ def crawl_lobotomy_abnormalities(
                             )
                             time.sleep(random.uniform(0.15, 0.3))
 
-                        equip_targets = [
-                            (rec["장비"]["E.G.O GIFT"], f"{name}_gift"),
-                            (rec["장비"]["무기 (E.G.O Weapon)"], f"{name}_weapon"),
-                            (rec["장비"]["방어구 (E.G.O Suit)"], f"{name}_suit"),
-                        ]
-                        for part_dict, stem in equip_targets:
-                            if has_value(part_dict.get("이미지_URL", "")):
-                                part_dict["이미지_경로"] = download_image(
-                                    context, part_dict["이미지_URL"], grade_img_dir, stem, overwrite=overwrite_images
-                                )
-                                time.sleep(random.uniform(0.15, 0.3))
+                        # 일반 환상체만 E.G.O 장비 이미지 다운로드
+                        if rec.get("분류") != "도구형" and isinstance(rec.get("장비"), dict):
+                            equip_targets = [
+                                (rec["장비"]["E.G.O GIFT"], f"{name}_gift"),
+                                (rec["장비"]["무기 (E.G.O Weapon)"], f"{name}_weapon"),
+                                (rec["장비"]["방어구 (E.G.O Suit)"], f"{name}_suit"),
+                            ]
+                            for part_dict, stem in equip_targets:
+                                if has_value(part_dict.get("이미지_URL", "")):
+                                    part_dict["이미지_경로"] = download_image(
+                                        context, part_dict["이미지_URL"], grade_img_dir, stem, overwrite=overwrite_images
+                                    )
+                                    time.sleep(random.uniform(0.15, 0.3))
 
                 save_json(grade_dir / f"{grade}.json", grade_records)
                 all_data.extend(grade_records)

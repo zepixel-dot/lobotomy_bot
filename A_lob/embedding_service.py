@@ -7,8 +7,18 @@ from google.genai import types
 
 from config import EMBEDDING_DIMENSION, EMBEDDING_MODEL_NAME, EMD_PATH
 
+
 def prepare_question_for_embedding(question):
     return f"task: question answering | query: {question}"
+
+
+def _stringify_usage(usage):
+    if isinstance(usage, dict):
+        return " / ".join(f"{k}: {v}" for k, v in usage.items() if v)
+    if isinstance(usage, (list, tuple)):
+        return " / ".join(str(u) for u in usage if u)
+    return str(usage) if usage else ""
+
 
 def prepare_document_for_embedding(document):
     doc_id = document.get("id", "")
@@ -17,8 +27,11 @@ def prepare_document_for_embedding(document):
         or document.get("환상체 이름")
         or ""
     )
+    category = document.get("분류", "")
     grade = document.get("등급", "")
     code = document.get("식별 코드", "")
+    tool_type = document.get("도구 유형", "")
+    usage_effect = _stringify_usage(document.get("사용 방법 및 효과", ""))
     escape = document.get("탈출 여부", "")
     qliphoth = document.get("클리포트 카운터", "")
     max_ebox = document.get("최대 E-Box", "")
@@ -56,9 +69,12 @@ def prepare_document_for_embedding(document):
 
     return (
         f"문서 ID: {doc_id} | "
+        f"분류: {category} | "
         f"제목: {title} | "
         f"등급: {grade} | "
         f"식별 코드: {code} | "
+        f"도구 유형: {tool_type} | "
+        f"사용 방법 및 효과: {usage_effect} | "
         f"탈출 여부: {escape} | "
         f"클리포트 카운터: {qliphoth} | "
         f"최대 E-Box: {max_ebox} | "
@@ -70,6 +86,7 @@ def prepare_document_for_embedding(document):
         f"URL: {url}"
     )
 
+
 # 임의의 text(질문, 지식의 문서도 될 수 있음)를 임베딩 벡터로 변환
 def create_embedding(client, text):
     result = client.models.embed_content(
@@ -78,6 +95,7 @@ def create_embedding(client, text):
     )
     embedding = result.embeddings[0].values
     return embedding
+
 
 # return값에 해당하는 doc_index는
 # prepare_document_for_embedding에서 추출한 특정 지식(문서)의 특정 내용과
@@ -101,12 +119,13 @@ def create_document_index(client, docs):
     print("\n=== 문서 임베딩 생성 완료 ===")
     return doc_index
 
+
 # doc_index를 파일로 저장한다
 def save_document_index(doc_index):
     index_data = {
-        "embedding_model" : EMBEDDING_MODEL_NAME,
-        "embedding_dimension" : EMBEDDING_DIMENSION,
-        "item" : doc_index
+        "embedding_model": EMBEDDING_MODEL_NAME,
+        "embedding_dimension": EMBEDDING_DIMENSION,
+        "item": doc_index,
     }
 
     with open(EMD_PATH, "w", encoding="utf-8") as f:
@@ -114,14 +133,16 @@ def save_document_index(doc_index):
 
     print("임베딩 인덱스를 저장했습니다. ", EMD_PATH)
 
+
 # 지식을 임베딩 벡터로 표현한 json을 불러오기
 def load_saved_index():
     with open(EMD_PATH, "r", encoding="utf-8") as f:
         index_data = json.load(f)
     return index_data
 
+
 def load_or_create_doc_index(client, docs):
-    if EMD_PATH.exists(): # 임베딩 벡터 파일이 있는경우
+    if EMD_PATH.exists():  # 임베딩 벡터 파일이 있는경우
         print("저장된 임베딩 인덱스를 발견했습니다.")
         index_data = load_saved_index()
         # 현재 소스코드의 EMBEDDING_MODEL_NAME이나 EMBEDDING_DIMENSION이 다를경우

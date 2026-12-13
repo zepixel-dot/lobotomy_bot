@@ -1,11 +1,12 @@
 [
   {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "너 대머리야...",
     "식별 코드": "Bald-is-awesome!",
     "이미지_URL": "https://i.namu.wiki/i/nxfOGjRero_92hj9RLROCgSrAAHY5NKOTvFSyEJTTdURmFKdUM3d8e4-EyozwnrCErkeg5HaMaeU46Zbrb4ROw.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\너 대머리야.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\너 대머리야.webp",
     "작업 중 피해량": "1~2",
     "탈출 여부": "비 탈출 개체",
     "클리포트 카운터": "X",
@@ -57,7 +58,7 @@
         "착용 효과": "작업 성공률 +2 작업 속도 +2",
         "착용 모습": "선글라스를 쓰고 있음",
         "이미지_URL": "https://i.namu.wiki/i/ejBH5e7gzA0xAG-ZAZXRBBHh11VedFAGqLtZRPnx-d_5itasB7bJ9YdE-Mv2RB1fqonT6kXs7kemXswzEqqhTA.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\너 대머리야..._gift.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\너 대머리야..._gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "터프",
@@ -70,7 +71,7 @@
         "장착 요구 조건": "대머리 또는 원형 탈모인 직원만 장착 가능",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/EQleMqQr4yHXOb3TW1Q7sPt5XKJjYiuIOVZAt4C101WA7EKk56l3tXGqQtS8yS15UEyEh5BTFAOXDOzQd-0WVQ.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\너 대머리야..._weapon.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\너 대머리야..._weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "터프",
@@ -90,12 +91,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "단 한번의 악과 수백 가지의 선행",
     "식별 코드": "O-03-03",
     "이미지_URL": "https://i.namu.wiki/i/L_WOtoMqR2RFlg_QOGzgNgJZz0t9DeHzocvLsDoJ_Mc5MgWf6NNKl10h921yG2KrokfOMcAylvgdgfLc0U_dfg.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\단 한번의 악과 수백 가지의 선행.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\단 한번의 악과 수백 가지의 선행.webp",
     "작업 중 피해량": "1~3",
     "탈출 여부": "비 탈출 개체",
     "클리포트 카운터": "X",
@@ -146,7 +148,7 @@
         "착용 효과": "정신력 +2, 해당 환상체의 작업 성공률 10% 증가",
         "착용 모습": "가시 면류관을 쓰고 있음",
         "이미지_URL": "https://i.namu.wiki/i/Hm69AugM4OcnvqkAIXVrhOCWesmsVrB8j3rr2vlG5HiTnaXCg_nU3EeeLUDFoBxnHnGQnYpWTKJFVa8uBBzfyw.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\단 한번의 악과 수백 가지의 선행_gift.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\단 한번의 악과 수백 가지의 선행_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "참회",
@@ -159,7 +161,7 @@
         "장착 요구 조건": "없음",
         "추가 효과": "정의가 2등급 이상일 경우 공격 시 5% 확률로 정신력 10 회복",
         "이미지_URL": "https://i.namu.wiki/i/O98xTfMtZUGIXW-if8wKN-gqkJ3pEiMqGAuVsA_KC343aeaWZbtYLrRtbQ55wD-oeKBrBi9j47ttWbZwkoae1Q.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\단 한번의 악과 수백 가지의 선행_weapon.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\단 한번의 악과 수백 가지의 선행_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "참회",
@@ -179,12 +181,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "뚜껑 따인 웰치어스",
     "식별 코드": "F-05-52",
     "이미지_URL": "https://i.namu.wiki/i/TE8ArqedFEXlrvHIAT2bI8545PWZMTSshpbXSYdp7jYy-llvEURE4hqnxgiETF2PpVybr_xFOKO3WyYRYl_30Q.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\뚜껑 따인 웰치어스.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\뚜껑 따인 웰치어스.webp",
     "작업 중 피해량": "1~2",
     "탈출 여부": "비 탈출 개체",
     "클리포트 카운터": "X",
@@ -238,7 +241,7 @@
         "착용 효과": "체력 +2",
         "착용 모습": "턱에 수염이 남",
         "이미지_URL": "https://i.namu.wiki/i/AI7XcXJL6jqqBeZC6msiUNgKT-ks1pEHVmAiUiracDWsvtML_xBa_OC_8ekN8_kZPIlEDLqMoqfvRTwGiSJn-g.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\뚜껑 따인 웰치어스_gift.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\뚜껑 따인 웰치어스_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "소다",
@@ -251,7 +254,7 @@
         "장착 요구 조건": "없음",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/qoFifLDPYPrRmgy9VJ4ClNHvlIOgV2k2iXODCs1v0SjuBo82b2pkZmLAb0y58VHfRWA_yH1quAHD9IZScyGG1w.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\뚜껑 따인 웰치어스_weapon.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\뚜껑 따인 웰치어스_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "소다",
@@ -271,12 +274,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "만지지마",
     "식별 코드": "O-05-47",
     "이미지_URL": "https://i.namu.wiki/i/2RQYNaMwTcaseOpStmPa-TqM2-80nhPG2uipgXtZKHGRArLlufIeR3LCw2MsCM-xM-GS11Crjp84M3bds3E2Ow.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\만지지마.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\만지지마.webp",
     "작업 중 피해량": "?",
     "탈출 여부": "비 탈출 개체",
     "클리포트 카운터": "X",
@@ -363,12 +367,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "역병의사",
     "식별 코드": "O-01-45",
     "이미지_URL": "https://i.namu.wiki/i/A5TYr5995q2e03rFSgWdSGyPdBaentZNAYe_jH_3LKh9zUQSc4VzsoPYdsP1uwrAE5tDhtIawG8Du9HM2rB3uDlaBcVTalN-Yo1oa2j-1V-uY9e64WHr7oy6MUpLSXjKjr31XLM_6W95xP_I7Qhj3A.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\역병의사.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\역병의사.webp",
     "작업 중 피해량": "1~2",
     "탈출 여부": "비 탈출 개체",
     "클리포트 카운터": "1",
@@ -455,12 +460,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "요정의 축제",
     "식별 코드": "F-04-83",
     "이미지_URL": "https://i.namu.wiki/i/lfIXgq8dQF5hXmWSO1KolHaE_Q_WgMclhnSN_Y34biTgFbAfmUeHdOVgSGfJdz7N3Drej52t5z4dtznVmQn4F60XGlEvzUy0g7ZTGg1w_qg_i15B3DlSPeiLZsUeHyr52SFGFtr6EUnLvTO78ZzPnw.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\요정의 축제.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\요정의 축제.webp",
     "작업 중 피해량": "1~2",
     "탈출 여부": "비 탈출 개체",
     "클리포트 카운터": "X",
@@ -512,7 +518,7 @@
         "착용 효과": "작업 속도 +2, 작업 성공률 +2",
         "착용 모습": "손이 형광색으로 빛남",
         "이미지_URL": "https://i.namu.wiki/i/zrFWOA0Xu7fs-OjW1YdRf-sQWUGzNNWghtxpzh8izp69xtWTXU7g_GE8H1ReJHNZhxpu1MmS7n39MnEAi5ZVyA.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\요정의 축제_gift.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\요정의 축제_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "날개짓",
@@ -525,7 +531,7 @@
         "장착 요구 조건": "없음",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/ZhhJH6v2H0q3Fxj_ms90wEipPU7Q3pjieFImJ9jNARHJPf9DL7HTL-pB3C8JT3iOJz3qprqnxWklGUEtekdGzw.webp",
-        "이미지_경로": "output\\images\\ZAYIN\\요정의 축제_weapon.webp"
+        "이미지_경로": "data\\images\\ZAYIN\\요정의 축제_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "날개짓",
@@ -545,12 +551,76 @@
     }
   },
   {
+    "분류": "도구형",
+    "등급": "ZAYIN",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "당신은 행복해야합니다",
+    "식별 코드": "T-09-94",
+    "도구 유형": "정보 없음",
+    "이미지_URL": "https://i.namu.wiki/i/rnPDD5C8Tgyv8ZV8Ssg_C4Lr3a482mIWMOBSYfJYDwF51L71BmhHuVxr2ZWcQqgVFKOIKt4tW0d17NTca5ckM01rq90CV5O2B_wjOVZJs4E_mjOEeFSocvQW94ATWL67yVPRGxAFvkKO-ikjrHN_jA.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\당신은 행복해야합니다.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 대상을 사용하는 직원은 모든 능력치가 상승한다.",
+      "관찰 레벨 2: 사용 시간이 지속될수록 상승하는 능력치의 값이 증가한다.",
+      "관찰 레벨 3: 개체의 상단이 YES 상태일 때 사용을 종료해야만 한다. NO 상태에서 사용을 종료할 경우 지금까지 상승한 능력치만큼 모든 능력치가 하락한다.",
+      "관찰 레벨 4: 상승한 능력치는 다음 날이 되면 원래대로 돌아온다. 단, 한 번이라도 대상의 효과로 총 200 이상의 능력치 상승을 겪은 직원은 날이 지나자 소멸되었다.",
+      "관찰 레벨 5: <주의> 해당 대상을 5번 이상 사용한 직원이 그 자리에서 폭발한 사례가 확인되었다."
+    ]
+  },
+  {
+    "분류": "도구형",
+    "등급": "ZAYIN",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "무엇이든 바꿔드립니다",
+    "식별 코드": "T-09-85",
+    "도구 유형": "정보 없음",
+    "이미지_URL": "https://i.namu.wiki/i/6aHOCCNiNFAysglLAQ90qG8I4piTktMjnldaEDV038un6P2fe6ZcP-ahxjzvT7_ufto-Po2pQ9NvEUZI0tupb5lEzxtRdbBQlc4NKeF7LVLZXu384VCCl0NvcVtf2cRCAsIDlTSvnHaX-ZVo2V_lWw.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\무엇이든 바꿔드립니다.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 대상 안에 직원을 넣으면 지속적으로 에너지가 생성된다.",
+      "관찰 레벨 2: 대상 안에서 직원은 지속적으로 Red 피해를 받게 된다. 또한 한번 대상 안으로 들어간 직원은 사망할 때까지 나오지 못한다.",
+      "관찰 레벨 3: 사용 시간이 길어질수록 생성되는 에너지의 양이 증가한다.",
+      "관찰 레벨 4: 해당 대상은 클리포트 폭주에 영향을 받지 않는다."
+    ]
+  },
+  {
+    "분류": "도구형",
+    "등급": "ZAYIN",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "오래전의 믿음과 약속",
+    "식별 코드": "T-09-97",
+    "도구 유형": "단발형",
+    "이미지_URL": "https://i.namu.wiki/i/0Vvu06I8xTvaYE-hzb643tWZuU5XMFmsbsYlsDPHtQFxhDXgl4mFYNoEjDmxsbxx0QuGJuVnqpPBAczGBlCB1HAhHThPPC2NSB4i2UggNVmAHzojRoM9m6tkCBXFlXo34Ys5rMU0hROtOGCBT9POxw.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\오래전의 믿음과 약속.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 대상을 사용하여 E.G.O 무기를 강화할 수 있다. 강화 시에는 약간의 에너지가 소모된다.",
+      "관찰 레벨 2: 대상을 통해 강화된 무기는 더욱 강력한 공격력을 가지게 된다.",
+      "관찰 레벨 3: 단, 강화 도중 일정 확률로 E.G.O 무기가 소멸할 수 있다.",
+      "관찰 레벨 4: 강화된 무기는 하루가 지나면 대상의 영향이 사라져 원래의 공격력으로 돌아온다."
+    ]
+  },
+  {
+    "분류": "도구형",
+    "등급": "ZAYIN",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "조정의 거울",
+    "식별 코드": "O-09-81",
+    "도구 유형": "단발형",
+    "이미지_URL": "https://i.namu.wiki/i/Xek9rzPZFZitTzA84zacmIWQgDQTMgvPaMMJYNZ65_b0dUH-lvpFCQ16HI-dPLZJXUrl1mpu91Hu_ih_A-GyyghCUFMQWETnl1mDFVE6xwkhRgyzRVvs22wPm3iIZBtz2q7XGjCXf5i7gwEgzInplg.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\조정의 거울.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 조정의 거울을 마주한 대상은 그동안 쌓아온 능력치가 임의로 조정된다.",
+      "관찰 레벨 2: 동일한 직원이 하루에 2번 이상 조정의 거울을 보게 될 경우, 대상을 마주할 때마다 모든 능력치가 감소하게 된다."
+    ]
+  },
+  {
+    "분류": "일반",
     "등급": "ZAYIN",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/ZAYIN%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "분홍 군단",
     "식별 코드": "D-01-106",
     "이미지_URL": "https://i.namu.wiki/i/vMf9n9v3WaSuazcBHumywHTnfJBgdfuedhpERDCFhFxBB_RAS9epND9hL473RrixUVGUgkre-ghmoSYa5vxNau2ImfYC2KOWIi9z1gR9ftw8ikYMQhutxyGd5WBGv_FTsGzwO7wcpfE2TKofOLYZ_w.webp",
-    "이미지_경로": "output\\images\\ZAYIN\\분홍 군단.webp",
+    "이미지_경로": "data\\images\\ZAYIN\\분홍 군단.webp",
     "작업 중 피해량": "7~9",
     "탈출 여부": "O",
     "클리포트 카운터": "3",

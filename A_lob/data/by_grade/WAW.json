@@ -1,11 +1,12 @@
 [
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "꿈꾸는 해류",
     "식별 코드": "T-02-71",
     "이미지_URL": "https://i.namu.wiki/i/uCCxi0-eYKQhCrRwml9Jb8NGXmi9O7cMIC54TLht26ns0JwiucpfwFSjJ8X4Wg6jwIkDgejjeIt5be7hzJKyk3rz5vaMwCw9U-fPZKo-EakzwrJ4a_-4_brpezOmalfjWlsVOmhsFH4C17Air28Xrw.webp",
-    "이미지_경로": "output\\images\\WAW\\꿈꾸는 해류.webp",
+    "이미지_경로": "data\\images\\WAW\\꿈꾸는 해류.webp",
     "작업 중 피해량": "3~6",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -57,7 +58,7 @@
         "착용 효과": "정신력 +6",
         "착용 모습": "비눗방울을 불고 다님",
         "이미지_URL": "https://i.namu.wiki/i/WGlmIC80pkpbsuHLbEdqNVb8YECtXjKLYgljialGimgXvgXghqcs36Jlr8Ox8GaSCJlW0Aak3kOyqEKiO5gF-Q.webp",
-        "이미지_경로": "output\\images\\WAW\\꿈꾸는 해류_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\꿈꾸는 해류_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "황홀",
@@ -70,7 +71,7 @@
         "장착 요구 조건": "절제 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/hLfoZQ-BteLZMCTln2mg-SLRLloKMkDDgH6SQgELoFXqvLRNcGXrOCAXacHWi3tg2VXect_K1v1S5XJdIDn3Zg.webp",
-        "이미지_경로": "output\\images\\WAW\\꿈꾸는 해류_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\꿈꾸는 해류_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "황홀",
@@ -90,12 +91,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "백설공주의 사과",
     "식별 코드": "F-04-42",
     "이미지_URL": "https://i.namu.wiki/i/d_ZJIXqYvjbLMi36Mw6bgjZghigGq5nmAU9irf5brSyFzyjWPGN7WyGMIG2LohE67JYsWbYpjOyYuiBN1T7VQA.webp",
-    "이미지_경로": "output\\images\\WAW\\백설공주의 사과.webp",
+    "이미지_경로": "data\\images\\WAW\\백설공주의 사과.webp",
     "작업 중 피해량": "3~5",
     "탈출 여부": "O",
     "클리포트 카운터": "1",
@@ -148,7 +150,7 @@
         "착용 효과": "정신력 +6, 해당 환상체의 무기 장착 시 무기 최소, 최대 공격력 +5",
         "착용 모습": "가슴에 장미꽃을 달고 있음",
         "이미지_URL": "https://i.namu.wiki/i/VKxh7UwflqlsLRtoFYFEXD0oKdtttANR58yeR6WsrnPPAWUkOJVi56-6egY4hIQUQzd1dTEF1DelJF7yv4P_Cw.webp",
-        "이미지_경로": "output\\images\\WAW\\백설공주의 사과_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\백설공주의 사과_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "녹색줄기",
@@ -161,7 +163,7 @@
         "장착 요구 조건": "절제 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/uGGzFb7c9oDlP3IWTUVJ0H6Iew4HKRb13fC23lTdsvYiREDicWPsW4U7WT26jZjiK5Jay_g_EVcmSja-ChkhNQ.webp",
-        "이미지_경로": "output\\images\\WAW\\백설공주의 사과_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\백설공주의 사과_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "녹색줄기",
@@ -181,12 +183,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "벌거벗은 둥지",
     "식별 코드": "O-02-74",
     "이미지_URL": "https://i.namu.wiki/i/VVJUpRfI9_P7zuwPb5cEZcdVWPep6ZAzs4amrdF2Ul2INhgTkHDbIEr7IibB7XVDJOpOlSfHyd15G6Dv7CUFvQzH_68ReG8jjf71vvGqovuBSzQldsHUKkDyuVTi0YL7994ux0ZUV4DIgK2HPbDu4Q.webp",
-    "이미지_경로": "output\\images\\WAW\\벌거벗은 둥지.webp",
+    "이미지_경로": "data\\images\\WAW\\벌거벗은 둥지.webp",
     "작업 중 피해량": "5~7",
     "탈출 여부": "비탈출 개체",
     "클리포트 카운터": "X",
@@ -239,7 +242,7 @@
         "착용 효과": "체력+5 정신력+2",
         "착용 모습": "벌거벗은 둥지와 비슷한 색의 뒤틀린 손.",
         "이미지_URL": "https://i.namu.wiki/i/QwQhMyN6RiKJpECRkVS11bfivTk9Oo32EJTaU9AS1k5d8VM10hmA4wpyrZyvi8ke5GPtEVm8bmrXfaz11Crk2g.webp",
-        "이미지_경로": "output\\images\\WAW\\벌거벗은 둥지_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\벌거벗은 둥지_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "허물",
@@ -252,7 +255,7 @@
         "장착 요구 조건": "등급 Ⅳ",
         "추가 효과": "해당 무기에 맞은 대상에게 25% 확률로 R 속성에 취약해지는 효과를 줌",
         "이미지_URL": "https://i.namu.wiki/i/Qnipk6v31beL9NExX98sLda1gMjIiicjiEV2dKivoguhcBSGCREIoFwj2qQMHnkjFdP24MhIQTehh58drM7PXw.webp",
-        "이미지_경로": "output\\images\\WAW\\벌거벗은 둥지_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\벌거벗은 둥지_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "허물",
@@ -272,12 +275,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "불새",
     "식별 코드": "O-02-101",
     "이미지_URL": "https://i.namu.wiki/i/lxM08gftijmAUTn3fSMR6fJD3ePeddP0bxBjdBV5FUvt5NMnye8Ze9PFI4QydVVxpqXDvWh8979zCUcXEanOPZd0CjVuc9PW07gyAF0MnJeDlIqZZS2v_CqDDul3fSg4whouZRHgM5fvVSSH1uVIiw.webp",
-    "이미지_경로": "output\\images\\WAW\\불새.webp",
+    "이미지_경로": "data\\images\\WAW\\불새.webp",
     "작업 중 피해량": "3 ~ 4",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -333,7 +337,7 @@
         "착용 효과": "정신력 +2 이동 속도 +4 공격 속도 +4",
         "착용 모습": "귀에 해당하는 위치에 불새의 깃털이 달린다.",
         "이미지_URL": "https://i.namu.wiki/i/VHrv3UBTIE49ogpFdZPvlQcMG7NuYu8xXrt5-mvTEWP9R8I_A4gQAfTGsyTUnuTTI8qINXWj1w61oSUJWHLhfQ.webp",
-        "이미지_경로": "output\\images\\WAW\\불새_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\불새_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "명예로운 깃털",
@@ -346,7 +350,7 @@
         "장착 요구 조건": "용기Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/K7B6vYjXoqOuHKhXV7-hclhUaXraV1iDLAjlkr7YGVqDDup8u2a9e3zEmf4LFtq4QAicwPB0C4K7sWwJVpL4wA.webp",
-        "이미지_경로": "output\\images\\WAW\\불새_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\불새_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "명예로운 깃털",
@@ -361,17 +365,18 @@
           "PALE": "취약(x2.0)"
         },
         "이미지_URL": "https://i.namu.wiki/i/kqgj5-I8YRRNvBd8QpdNd8TiHfi4xkjjbSg7zYhhQkdsLYwDbt8Fjkd4ZZT-uPxnEEg1JHM6JJleN-AViUFSgg.webp",
-        "이미지_경로": "output\\images\\WAW\\불새_suit.webp"
+        "이미지_경로": "data\\images\\WAW\\불새_suit.webp"
       }
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "붉은 두건의 용병",
     "식별 코드": "F-01-57",
     "이미지_URL": "https://i.namu.wiki/i/3mzkLdjAy6Z7XEfI8a5lBQ_sSodM50BU6dXyLvTKuEaGv80Z3wbY0b2epfGAxa7IbYdliQV8WI7wenJ2h-fi7i2bInOuDh7aAueeThpFo-Q-NdYMqAXLMi_BPeUs0oZTWGpr8sxz_Dh_HsctZ5V3OA.webp",
-    "이미지_경로": "output\\images\\WAW\\붉은 두건의 용병.webp",
+    "이미지_경로": "data\\images\\WAW\\붉은 두건의 용병.webp",
     "작업 중 피해량": "4-6",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -426,7 +431,7 @@
         "착용 효과": "체력 +2, 이동 속도 +4, 공격 속도 +4",
         "착용 모습": "이빨 모양의 마스크를 끼고 있음",
         "이미지_URL": "https://i.namu.wiki/i/DGm3-Cox0hZl70wD5-r6_Rxu4g-9nHR51QcXprBMuoDAo_im-Jvz_ziQUoVU2T8f-EETj5fqwJ2yJkhwOmtjYg.webp",
-        "이미지_경로": "output\\images\\WAW\\붉은 두건의 용병_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\붉은 두건의 용병_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "붉은 흉터",
@@ -439,7 +444,7 @@
         "장착 요구 조건": "등급 IⅤ, 용기 III, 정의 III",
         "추가 효과": "해당 무기를 장착한 직원의 HP가 50% 이하일 때 무기 공격력 50% 증가 단, 해당 상태에서 공격 시 직원에게도 피해 적용",
         "이미지_URL": "https://i.namu.wiki/i/QlLPSJ5JMK-iXspAmWbaUjBuUOnFxRkXszoEx6R5psabdoGhznILprkgaExYhRBuYD1wlVELokOuOdsjMTwdiw.webp",
-        "이미지_경로": "output\\images\\WAW\\붉은 두건의 용병_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\붉은 두건의 용병_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "붉은 흉터",
@@ -459,12 +464,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "심판 새",
     "식별 코드": "O-02-62",
     "이미지_URL": "https://i.namu.wiki/i/MsLf2Tx4w8qA-Ys3ncgqqZCu4ddj_lU_v4uCXo38YA66swxhwhAdsi7yJsWfa-f283JbNe5Q6i8iCHakpQOWNx9u7GhFDQ3Qr2miWyFhWDnIr7TxNo1--l7Su_E-Hw7qLyYp8Ige83b2EjJCXKjsWA.webp",
-    "이미지_경로": "output\\images\\WAW\\심판 새.webp",
+    "이미지_경로": "data\\images\\WAW\\심판 새.webp",
     "작업 중 피해량": "5~7",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -515,7 +521,7 @@
         "착용 효과": "이동 속도 +3, 공격 속도 +3, 억압 작업 성공률 6% 증가",
         "착용 모습": "얼굴에 붕대를 감싸고 있음",
         "이미지_URL": "https://i.namu.wiki/i/_0uuVZpV2u1sYOimt4fyXFKRpo6SahhTddQOPvIR9qMLkt1IaS70kUZR3b9hpysRL_z9cdMOUA0esvgX8QdfOA.webp",
-        "이미지_경로": "output\\images\\WAW\\심판 새_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\심판 새_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "유스티티아",
@@ -528,7 +534,7 @@
         "장착 요구 조건": "등급 Ⅴ, 정의 Ⅴ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/UFV1_Dl0zmZWl6AiTZp9FDVFvLnY-q_DmUl_Otqip968-i6FZEyj-UUBqVkuGEyrxWQZpj2aFl3EyBQ9SvhcUA.webp",
-        "이미지_경로": "output\\images\\WAW\\심판 새_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\심판 새_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "유스티티아",
@@ -548,12 +554,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "알리우네",
     "식별 코드": "T-04-53",
     "이미지_URL": "https://i.namu.wiki/i/TGMe7_uTN4c7n3VJ-Z_jOOxEOa_dTAlkW0HRWY8hQa-aE0qTHXFyvAyTI9QowJL0cVVRHgUkUqB_yB4XNRBDnp1r4bXfPiqRHxBIKbChXV4A3cLehEqQZ_mUj427KqzDoMfDC7Bgjn-SaliCKSMaDQ.webp",
-    "이미지_경로": "output\\images\\WAW\\알리우네.webp",
+    "이미지_경로": "data\\images\\WAW\\알리우네.webp",
     "작업 중 피해량": "4~6",
     "탈출 여부": "O",
     "클리포트 카운터": "1",
@@ -604,7 +611,7 @@
         "착용 효과": "정신력 +4, 작업 속도 +2",
         "착용 모습": "보라빛 꽃잎으로 덮여있는 월계관을 쓰고 있음",
         "이미지_URL": "https://i.namu.wiki/i/bXoarUNqNDeSRZ8BdmX49bJN3yyLZWrTSTdYzdWJHN3QAmmox3q4ChJHIZJXkJXf7u3xwW5dyRl2s7tsr27cjg.webp",
-        "이미지_경로": "output\\images\\WAW\\알리우네_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\알리우네_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "잔향",
@@ -617,7 +624,7 @@
         "장착 요구 조건": "지혜 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/zNipuQ5kCCBRPpJUcClq2yAFXkBZztdW5OMB_9xE-eKwByzMpu0Xwk6_9YXghyOCX13w-MoP6gYPChYGIqq54Q.webp",
-        "이미지_경로": "output\\images\\WAW\\알리우네_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\알리우네_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "잔향",
@@ -637,12 +644,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "어린 왕자",
     "식별 코드": "O-04-66",
     "이미지_URL": "https://i.namu.wiki/i/fVcgcGzYX5kiORSdR25ZOde3fT7Ad4X-ADMil4RKTHLzsm9GMQhrbWdWs29rTfFdn2uw4A7BLWwZ-CQ6bxbfLGIL8ewXGBHb5Wojg18vLYs_q4hX4QhueYTNOwnThd_xhsoGFFGDs_x2mSKNiCXaFQ.webp",
-    "이미지_경로": "output\\images\\WAW\\어린 왕자.webp",
+    "이미지_경로": "data\\images\\WAW\\어린 왕자.webp",
     "작업 중 피해량": "3~4",
     "탈출 여부": "비탈출 개체",
     "클리포트 카운터": "2",
@@ -697,7 +705,7 @@
         "착용 효과": "정신력 +5 작업 성공률 +2 작업 속도 +2",
         "착용 모습": "손이 포자로 뒤덮임.",
         "이미지_URL": "https://i.namu.wiki/i/hRKxxGM5mFlBX8YB8-TbhyTzUvav569PFT8wOd6oC9LKrBsPVVPousd-N2PbMKO1Tw77UvAPbmRVE5UxjMnyVQ.webp",
-        "이미지_경로": "output\\images\\WAW\\어린 왕자_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\어린 왕자_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "포자",
@@ -710,7 +718,7 @@
         "장착 요구 조건": "등급 II, 절제 II",
         "추가 효과": "해당 무기에 맞은 대상에게 25% 확률로 W 속성에 취약해지는 효과를 줌",
         "이미지_URL": "https://i.namu.wiki/i/rggHqs7X1O8o6riIdv1-Tk3Sm1rTPL9-4dhie5FlBVyGDArOOhzz63RDLpwvTRm0SVYT1oM0_AFbqCXaeO5_qQ.webp",
-        "이미지_경로": "output\\images\\WAW\\어린 왕자_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\어린 왕자_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "포자",
@@ -730,12 +738,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "여왕벌",
     "식별 코드": "T-04-50",
     "이미지_URL": "https://i.namu.wiki/i/E_qZqKNEEWH9ro_MyqRBYubTtexhjneEIZh_sfO7vBq6Bp5K5MdOSlh2CtrVMskNKigWrgoHrae3H7BvXd5IjA.webp",
-    "이미지_경로": "output\\images\\WAW\\여왕벌.webp",
+    "이미지_경로": "data\\images\\WAW\\여왕벌.webp",
     "작업 중 피해량": "4~6",
     "탈출 여부": "비탈출 개체",
     "클리포트 카운터": "1",
@@ -789,7 +798,7 @@
         "착용 효과": "체력 +2 정신력 +4",
         "착용 모습": "곤충 날개 장식이 달리고 금색 줄이 들어간 검은 모자를 쓴다.",
         "이미지_URL": "https://i.namu.wiki/i/ereBa_jqWFRntlR9FhMpxQPR3UMxHAX5Aw_sEuzPco5s_WquQzMbanaqcdTL3tVpmLnmSm_re0fewhvPubqxOQ.webp",
-        "이미지_경로": "output\\images\\WAW\\여왕벌_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\여왕벌_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "호넷",
@@ -802,7 +811,7 @@
         "장착 요구 조건": "용기 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/15IB6nk-QtrR3YOvi7KlxqflnwysbMCFquvcBTxn6iuVzTQkbawVOWqNkNAOOc1fUPobFpJUITQ79J4MstIFOw.webp",
-        "이미지_경로": "output\\images\\WAW\\여왕벌_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\여왕벌_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "호넷",
@@ -822,12 +831,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "음",
     "식별 코드": "O-05-102",
     "이미지_URL": "https://i.namu.wiki/i/oxJRvrXM0INNjNu9H8wlIlbAFn_M0aLTAHhVnqNjDW7WqJA7nW-m14ordJAPigp8V-KHXCHoiaQjcDCUBEReKHEqrAk9MkDjUsVi9wQk57S3hqjfuoazvJj5oXu9aZlq2VpedFkTfVLcNT8dOFnOMw.webp",
-    "이미지_경로": "output\\images\\WAW\\음.webp",
+    "이미지_경로": "data\\images\\WAW\\음.webp",
     "작업 중 피해량": "4~6",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -879,7 +889,7 @@
         "착용 효과": "체력 -10 정신력 -10 이동 속도 +20 공격 속도 +20 피격 시 8% 확률로 대미지만큼 회복",
         "착용 모습": "음의 형태를 한 귀걸이를 하게 됨.",
         "이미지_URL": "https://i.namu.wiki/i/lSP2WM8oKsc2kr_u_XgWyooZK__WKgedPqma5cUbwLpL_PC2xU4MUVss9ayR0aWsDZ_5rQIEAQa9tZpGwhdi0A.webp",
-        "이미지_경로": "output\\images\\WAW\\음_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\음_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "부조화",
@@ -892,7 +902,7 @@
         "장착 요구 조건": "절제 Ⅲ, 등급 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/2QI8nNxw6Xg9whe5Fm9i0rNlyT1H_saS1EwwIkf9uy7oiopZJNayUnw1CPCp3vtn47BaY7DHCUZhO-vjd3H0bA.webp",
-        "이미지_경로": "output\\images\\WAW\\음_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\음_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "부조화",
@@ -912,12 +922,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "절망의 기사",
     "식별 코드": "O-01-73",
     "이미지_URL": "https://i.namu.wiki/i/3xkEcjkf1CSsYpOxTms4ImQU2AwG4qOUQukhjGqP5jpsJcNR8HhpzzXxjbsBf-qiH4SiPkbGTDEl9R3cOUHzfbdm8mEuf2jLXoDhGjGuMGbZhAf5VqoNlxlm6nvBCPRojx5yU1Y9FWLfwJ3t7MAvwg.webp",
-    "이미지_경로": "output\\images\\WAW\\절망의 기사.webp",
+    "이미지_경로": "data\\images\\WAW\\절망의 기사.webp",
     "작업 중 피해량": "4-6",
     "탈출 여부": "O",
     "클리포트 카운터": "X",
@@ -970,7 +981,7 @@
         "착용 효과": "정신력 +2, 이동 속도 +4, 공격 속도 +4",
         "착용 모습": "눈 밑에 검은 눈물이 생김",
         "이미지_URL": "https://i.namu.wiki/i/BFzMC8sDuRqCWwZAbplyFLt658-vf0HbyAcgtSMKzmBNq9UGdfdcrjNPQxVbKP6a3cBSXvOj7cVmnPcNW_USpw.webp",
-        "이미지_경로": "output\\images\\WAW\\절망의 기사_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\절망의 기사_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "눈물로 벼려낸 검",
@@ -983,7 +994,7 @@
         "장착 요구 조건": "등급 Ⅳ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/iE2Nx2V6YwQqN3TwkcCVGcvJC2aeh-8Q743v2fe1v1QN6fgX7yPF3GirjgDyUcRMiN0-NX115bIjdrcLcuEBZw.webp",
-        "이미지_경로": "output\\images\\WAW\\절망의 기사_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\절망의 기사_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "눈물로 벼려낸 검",
@@ -1003,12 +1014,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "증오의 여왕",
     "식별 코드": "O-01-04",
     "이미지_URL": "https://i.namu.wiki/i/_bCTYavoS-D8i_LhOKfmEIIvicMxLxsk83RT1-oeshUSMGxtyrVt_-IgNPxPG6XMaVHvd9MLUhf9kPEv1o-nzJSZlaYGRzfnE0MwwJD5zrT3Mqe-A9bPKfFE3aBOXcscHZZX5uf_Xh5EhHYjOaqsuQ.webp",
-    "이미지_경로": "output\\images\\WAW\\증오의 여왕.webp",
+    "이미지_경로": "data\\images\\WAW\\증오의 여왕.webp",
     "작업 중 피해량": "3~4",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -1064,7 +1076,7 @@
         "착용 효과": "작업 성공률 +2 작업 속도 +2 이동 속도 +4 공격 속도 +4",
         "착용 모습": "머리에 하트 모양 장식이 생김",
         "이미지_URL": "https://i.namu.wiki/i/AHShzD2j2ZxGxFJO1dqB9ZoyfcHa_jMSIJtJ6fpFuaQSQgWLgtaot5nql2Z1vGlaNOxesvaXY5xnZ_DMjtxCVg.webp",
-        "이미지_경로": "output\\images\\WAW\\증오의 여왕_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\증오의 여왕_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "사랑과 증오의 이름으로",
@@ -1077,7 +1089,7 @@
         "장착 요구 조건": "지혜 III, 절제 III, 등급 IV",
         "추가 효과": "공격 유형에 따라 해당 무기의 투사체에 닿은 직원의 체력, 정신력 회복, 공격 시마다 랜덤한 임의의 유형으로 공격.",
         "이미지_URL": "https://i.namu.wiki/i/f7JtXw0BHCpqZzXa9vt5QIbHC9eWqkSkTeG8fDDp1H7zt3aku0lJXU--NBmpxOoK6vKP2ivRxzJh7SIqnalE6w.webp",
-        "이미지_경로": "output\\images\\WAW\\증오의 여왕_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\증오의 여왕_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "사랑과 증오의 이름으로",
@@ -1097,12 +1109,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "차원굴절 변이체",
     "식별 코드": "O-03-88",
     "이미지_URL": "https://i.namu.wiki/i/0tfBmxkYRqj8Lenvc9D3-jqsfOipB8Q2p9KcGPiHVXMbUBdDxtlSJ2zY6hp6N-B1GsnNSmngAprcThQucv7f2Jaepqgrac7yJsAgXHl2bYOZxK33Pf_dzzrG4S9mwvABrOaSkaPlN_ED20Nahp9Tpg.webp",
-    "이미지_경로": "output\\images\\WAW\\차원굴절 변이체.webp",
+    "이미지_경로": "data\\images\\WAW\\차원굴절 변이체.webp",
     "작업 중 피해량": "4~7",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -1154,7 +1167,7 @@
         "착용 효과": "정신력 +6",
         "착용 모습": "머리에 녹색 보안경을 착용.",
         "이미지_URL": "https://i.namu.wiki/i/kgOpd3VYXOZ9672gjnYTlEVQBbCdJeDKhgBZRi8UWnqAQGA_vHTmRwwO2KsqFqNDsffpyP2gaER6LjzeVaEgsA.webp",
-        "이미지_경로": "output\\images\\WAW\\차원굴절 변이체_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\차원굴절 변이체_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "회절",
@@ -1187,12 +1200,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "커다랗고 나쁠 늑대",
     "식별 코드": "F-02-58",
     "이미지_URL": "https://i.namu.wiki/i/RhYockTze3OfyQ3fjPumNKvk0vgyCKGb9Zg0PCTI_YvP1FO33Gy0Z825L641p5f6FnKHQw6LdAWuoN-lSJguji2jsH9HEo2ylY26AKyYUwB_3xptTHAlAW6PRGiXOSspXPh7DexvW_GHz5QKZNy9mg.webp",
-    "이미지_경로": "output\\images\\WAW\\커다랗고 나쁠 늑대.webp",
+    "이미지_경로": "data\\images\\WAW\\커다랗고 나쁠 늑대.webp",
     "작업 중 피해량": "4~8",
     "탈출 여부": "O",
     "클리포트 카운터": "2",
@@ -1247,7 +1261,7 @@
         "착용 효과": "체력 +4, 이동 속도 +2, 공격 속도 +2",
         "착용 모습": "코 위와 양쪽 볼에 흉터가 생김",
         "이미지_URL": "https://i.namu.wiki/i/gqxizqqmsmXZrFT9z7GGVleuSLrsngcYCBDQq8yJxFJHS2PrSPN6oiLcOkz6-9j-YbU5WIhjDupXMIHD-uCIyA.webp",
-        "이미지_경로": "output\\images\\WAW\\커다랗고 나쁠 늑대_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\커다랗고 나쁠 늑대_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "양의 탈",
@@ -1260,7 +1274,7 @@
         "장착 요구 조건": "용기 III, 절제 III, 등급 III",
         "추가 효과": "해당 무기에 맞은 대상에게 일정 시간 동안 추가적인 R 피해 해당 무기를 장착한 직원의 HP가 50% 이하일 때 무기 공격력 50% 증가, 공격 패턴 추가 단, 해당 상태에서 공격 시 직원에게도 피해 적용",
         "이미지_URL": "https://i.namu.wiki/i/0Qdcn5p3mEzuxktpj9gWHFuRlNWpDvxxZEAMTxtkGec2T7JDycWGl7mFjiAsl_TYZuH_XcCVBBzf2HS2AQDJ_Q.webp",
-        "이미지_경로": "output\\images\\WAW\\커다랗고 나쁠 늑대_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\커다랗고 나쁠 늑대_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "푸른 흉터",
@@ -1280,12 +1294,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "큰 새",
     "식별 코드": "O-02-40",
     "이미지_URL": "https://i.namu.wiki/i/0oQGSyV2a07HEqCo33Bgxgt-bqj-0JqPr0NgrQWcRkaZGmz4TFdK4xKh3LjGvAnZBKYCR1efAPbpl4GaTeqXz1wWf7DrVfTNjnkaN3Xm_o-qjj2tpWap7iHzYPvzYaIPf0niz3YepM6gGL83ifxplQ.webp",
-    "이미지_경로": "output\\images\\WAW\\큰 새.webp",
+    "이미지_경로": "data\\images\\WAW\\큰 새.webp",
     "작업 중 피해량": "2~6",
     "탈출 여부": "O",
     "클리포트 카운터": "5",
@@ -1341,7 +1356,7 @@
         "착용 효과": "체력 +3 작업 성공률 +3 작업 속도 +3",
         "착용 모습": "정수리에 큰 새의 눈이 생김",
         "이미지_URL": "https://i.namu.wiki/i/r7O1kTM964lie7OPHLyVpQaIclAEattzTMrp3QOfuIyYlzR5gdpYrwXmNUi1e-s_DaFs9gX3bQsiKmcuqBHWcw.webp",
-        "이미지_경로": "output\\images\\WAW\\큰 새_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\큰 새_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "램프",
@@ -1354,7 +1369,7 @@
         "장착 요구 조건": "절제III, 정의III, 등급IV",
         "추가 효과": "공격 대상이 해당 무기로 피격 시 25% 확률로 B 피해에 취약",
         "이미지_URL": "https://i.namu.wiki/i/VJaI_nnvSiUmXFGrW6vebYBChyFBTy7OW-QFnZ7fIVst-qEP9j_Fb44h32adH4rLlNE5uGcr2Q21VYguRSOgKg.webp",
-        "이미지_경로": "output\\images\\WAW\\큰 새_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\큰 새_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "램프",
@@ -1374,12 +1389,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "탐욕의 왕",
     "식별 코드": "O-01-64",
     "이미지_URL": "https://i.namu.wiki/i/F5X5DhNxNUlqOrVT4LlpToD6f4ZMtVmMzQwNxB5FaEjKAGmMHIFmTa_hwqkmaH-7E0xpkENdx6cUOBcGWeVoNZDH7CMEl62sfYf4Ahk4RVu0eEUYF6DfMcZdNWmYmbrQC65PTzymyRpiFHUHQOQgCQ.webp",
-    "이미지_경로": "output\\images\\WAW\\탐욕의 왕.webp",
+    "이미지_경로": "data\\images\\WAW\\탐욕의 왕.webp",
     "작업 중 피해량": "5~7",
     "탈출 여부": "O",
     "클리포트 카운터": "1",
@@ -1431,7 +1447,7 @@
         "착용 효과": "체력 +6, 본능 작업 성공률 6% 증가",
         "착용 모습": "호박색 보석이 박혀있는 장갑을 끼고 있음",
         "이미지_URL": "https://i.namu.wiki/i/jawbVx8g4zrmu1qN9To96CVhrUpJUTOkUfC4jfRWbi2ZJu_iktjDLJpgyr8CtmGJxopjdZFKRnMQxvqodNapjg.webp",
-        "이미지_경로": "output\\images\\WAW\\탐욕의 왕_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\탐욕의 왕_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "골드러시",
@@ -1444,7 +1460,7 @@
         "장착 요구 조건": "등급 Ⅴ, 용기 Ⅴ",
         "추가 효과": "공격 시 10% 확률로 12초 동안 무기 최소, 최대 공격력 +5, 120초 동안 절제 관련 스탯 50% 디버프",
         "이미지_URL": "https://i.namu.wiki/i/h8ntz5pLe2wNihm3c5sgHrmEYAbcj6FxyPqm3xP5OQ3u8JKi1iGhj5Kj4QfuhevZkeuV3NyHRjD0PuX2Z1ADmQ.webp",
-        "이미지_경로": "output\\images\\WAW\\탐욕의 왕_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\탐욕의 왕_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "골드러시",
@@ -1464,12 +1480,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "파고드는 천국",
     "식별 코드": "O-04-72",
     "이미지_URL": "https://i.namu.wiki/i/bYvl9wN5H5CEciYnlrlt6JPhUaaq5LWDyJWANCw09e0nt9CPWHQjirzShv38vtypeKa8CxadpdfKs6fvLtmRhYnr8gIaxAqdKLYQUnskXZG-9DduUl6j8K1cjd5ALhGyivS5NAbyCNXPGr92wARhNg.webp",
-    "이미지_경로": "output\\images\\WAW\\파고드는 천국.webp",
+    "이미지_경로": "data\\images\\WAW\\파고드는 천국.webp",
     "작업 중 피해량": "4-5",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -1522,7 +1539,7 @@
         "착용 효과": "체력 +4, 작업 성공률 +2 작업 속도 +2",
         "착용 모습": "해당 환상체의 모습을 닮은 관을 쓴다",
         "이미지_URL": "https://i.namu.wiki/i/aSG2IX8g4krzeZHuKxr-mFeAGjXyYlzAmSvnccDo8YqAZz6j0frEE0tBjp9QrbojYGhui6B1IJTPH6AwX3g2mw.webp",
-        "이미지_경로": "output\\images\\WAW\\파고드는 천국_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\파고드는 천국_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "천국",
@@ -1535,7 +1552,7 @@
         "장착 요구 조건": "등급 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/arflrgTsvm5uDjjPTLiidka0IP8FzswExvfAudT000xCifOZJGyjKjjBx4LP8ptw-IIbKUN4n2E8gNWPa5DmOw.webp",
-        "이미지_경로": "output\\images\\WAW\\파고드는 천국_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\파고드는 천국_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "천국",
@@ -1555,12 +1572,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "흑조의 꿈",
     "식별 코드": "F-02-70",
     "이미지_URL": "https://i.namu.wiki/i/EOJe6NEMHE9wOq_igJQ4LaI9o1hlcu9PcRByQJk2hzOdjPFJI71E_gXwepbu3xnf6-WDUPVdjvTcZAwLEsjrng_zN02v1rZY8O0ldftLF1ODFUFes9wewbYzXiOJ30OaZdZNAXQ-l2EAAvz_VDFpDA.webp",
-    "이미지_경로": "output\\images\\WAW\\흑조의 꿈.webp",
+    "이미지_경로": "data\\images\\WAW\\흑조의 꿈.webp",
     "작업 중 피해량": "5~6",
     "탈출 여부": "O",
     "클리포트 카운터": "5",
@@ -1615,7 +1633,7 @@
         "착용 효과": "체력 -4 정신력 -4 작업 성공률 +10 작업 속도 +10",
         "착용 모습": "쐐기풀 관을 쓴다.",
         "이미지_URL": "https://i.namu.wiki/i/dBVLufkA0ReV4yNNtMuA-ZI5n2D-dVIKOR8eHQnlrvJUK8TbbnyFYEX4zzsfYPL-Co7cvamgSdgatf83sMSwfA.webp",
-        "이미지_경로": "output\\images\\WAW\\흑조의 꿈_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\흑조의 꿈_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "흑조",
@@ -1628,7 +1646,7 @@
         "장착 요구 조건": "지혜 Ⅲ",
         "추가 효과": "피격 시 일정 확률로 대미지 반사",
         "이미지_URL": "https://i.namu.wiki/i/vsPCjvsaErKjm40TaS94SeoP9Wd3TsUcL9H3VFmnnG_3L0EpLGJg_lcl3SGdfoSKseGdq351u7LvyJL1q93B7Q.webp",
-        "이미지_경로": "output\\images\\WAW\\흑조의 꿈_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\흑조의 꿈_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "흑조",
@@ -1648,12 +1666,64 @@
     }
   },
   {
+    "분류": "도구형",
+    "등급": "WAW",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "살점 우상",
+    "식별 코드": "T-09-79",
+    "도구 유형": "정보 없음",
+    "이미지_URL": "https://i.namu.wiki/i/K9ZMvN-Hb9QNQCQa62U2zCteXFTnce9zg23Z-O1Zf2aYpUD1_FfnyRDjEtspfp2RYVNBto3eutlqMEzC0ZavdIaialUTa6skLabM4KJVFyAAoI0Pr9gxnLrBfY1GVl-Ieih0MXNhI709FhMYbVTB6w.webp",
+    "이미지_경로": "data\\images\\WAW\\살점 우상.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 살점 우상의 효과는 기도를 통해 발현될 수 있다. 살점 우상에게 기도를 하는 대상은 일정 시간마다 임의의 속성을 가진 피해를 입는다.",
+      "관찰 레벨 2: <실험 1> 피험체에게 20초 이하로 기도를 하도록 함. 대상 사망.",
+      "관찰 레벨 3: <실험 2> 피험체에게 최소 21초, 최대 45초 사이의 시간 동안 기도를 하도록 함. 기도 중인 대상을 제외한 모든 직원의 생명력이 지속적으로 회복되는 것을 확인.",
+      "관찰 레벨 4: <실험 3> 피험체에게 최소 46초, 최대 90초 사이의 시간 동안 기도를 하도록 함. 대체로 2번의 결과와 동일하나 정신력이 함께 회복되는 것을 확인.",
+      "관찰 레벨 5: <실험 4> 피험체에게 1분 30초를 넘겨 기도를 하도록 함. 대상 사망. 모든 환상체의 클리포트 카운터가 0으로 변한 것을 확인."
+    ]
+  },
+  {
+    "분류": "도구형",
+    "등급": "WAW",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "양",
+    "식별 코드": "O-07-103",
+    "도구 유형": "장착형",
+    "이미지_URL": "https://i.namu.wiki/i/4JQPikHBLibJk325pi6ogqd_34xUJk43ue0Pct27NuhtL9wIT0tGbOYj60G7rEo7zJDfM40s80ctes7L5IJXTvQbDwQ34xEv0WedP_ls29_GOdY3T6gkFgL69iR_Saa86vWnx8nCui3PNOKAE6Zwnw.webp",
+    "이미지_경로": "data\\images\\WAW\\양.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 양을 장착한 대상은 White 속성의 피해에 대한 저항을 가지게 된다. 단, O-05-102가 시설 내에 없을 경우에는 어떠한 일도 발생하지 않았다.",
+      "관찰 레벨 2: 양은 장착 대상의 정신력을 일정 주기마다 회복시켜 주었다.",
+      "관찰 레벨 3: <주의> 해당 환상체를 장착한 직원은 O-05-102의 작업에 투입하지 말 것.",
+      "관찰 레벨 4: <주의> O-05-102가 탈출할 경우 양 또한 탈출 개체가 되므로 유의할 것.(직원이 해당 환상체를 장착하고 있을 경우에도 동일한 문제가 발생하는 것을 확인함.)"
+    ]
+  },
+  {
+    "분류": "도구형",
+    "등급": "WAW",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "지옥행 급행열차",
+    "식별 코드": "T-09-86",
+    "도구 유형": "단발형",
+    "이미지_URL": "https://i.namu.wiki/i/8G8M1EKoCFXRoHGvKXUtyw9sjrZOYqDgTEmYbKmWnP30wJm0JeJKl-K1wcGQJBUFS7W5Mbf3wlI8X2SFmQxDfYFo1kNMBwh5zcOMA9zqrxtOHb0xAzZpydskq5nPMxYMYs4SkeKYH2rEH4WY8QDESQ.webp",
+    "이미지_경로": "data\\images\\WAW\\지옥행 급행열차.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 30초마다 매표소의 불이 하나씩 점등된다. 점등은 총 4번까지 이뤄지며, 매표소에서 직원이 티켓을 받으면 점등은 초기화된다.",
+      "관찰 레벨 2: 티켓을 받을 때 점등된 불의 갯수가 1개일 경우 티켓을 받은 직원의 체력과 정신력이 소폭 회복된다.",
+      "관찰 레벨 3: 티켓을 받을 때 점등된 불의 갯수가 2개일 경우 티켓을 받은 직원의 체력과 정신력이 회복된다.",
+      "관찰 레벨 4: 티켓을 받을 때 점등된 불의 갯수가 3개일 경우 대상이 속한 부서의 직원들의 체력과 정신력이 회복된다.",
+      "관찰 레벨 5: 티켓을 받을 때 점등된 불의 갯수가 4개일 경우 시설 모든 직원들의 체력과 정신력이 회복되었다.",
+      "관찰 레벨 6: 불의 갯수가 4개일 때 또다시 점등이 이뤄질 경우. 시설을 관통하는 열차가 지나가며 경로상의 모든 직원들에게 Black 피해를 준다. 이후 점등된 불은 모두 꺼진다."
+    ]
+  },
+  {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "기생수",
     "식별 코드": "D-04-108",
     "이미지_URL": "https://i.namu.wiki/i/pi0WgORTzU51go5Lt5P2LJsDqnOAcfYjCepN0N9WPNjwQljaHpIodTDuX5bVcIj3XWgW2UwWL2phEWA4Kr91pj80llyp2iwPDso1KQ7By3jJtjtiUlC9SN4Qm8aFpQvjM6O-GPR275mlPrw31_NL9A.webp",
-    "이미지_경로": "output\\images\\WAW\\기생수.webp",
+    "이미지_경로": "data\\images\\WAW\\기생수.webp",
     "작업 중 피해량": "5~6",
     "탈출 여부": "비탈출 개체",
     "클리포트 카운터": "1",
@@ -1709,7 +1779,7 @@
         "착용 효과": "체력 +3, 정신력 +3",
         "착용 모습": "뾰족한 귀 가 생김",
         "이미지_URL": "https://i.namu.wiki/i/ijMaalP4ck5MzwjPPvJpSHGiIzsghEaSu0LcLUQfjFPwia2tlV61fxbhXtmTMIWZuzqDVd_g_T7cFFbAqJsqEA.webp",
-        "이미지_경로": "output\\images\\WAW\\기생수_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\기생수_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "위선",
@@ -1722,7 +1792,7 @@
         "장착 요구 조건": "지혜 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/MNA2boXjQdOsfbi4VDHnnXD59NPtnVS0GWd7UzWs0DRJTEjaaCdb-r5HntiIcwaQTep_fdzyr5Q2h64SO7jmKw.webp",
-        "이미지_경로": "output\\images\\WAW\\기생수_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\기생수_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "위선",
@@ -1742,12 +1812,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "달의 울음",
     "식별 코드": "D-01-105",
     "이미지_URL": "https://i.namu.wiki/i/4500ATPHlF_LE6XmyXPub-ctnzl0yjm2532VmQAxn3dFBP6wt_aTh0NLlMdACrccSA1i1YA9YO1WHIEClbBw3t6ZlELY0fJY48BDikh7tqtGv2kiMQh6Clbu7fY6mqwDNfFWlEmF1-THmDMEv1Dplw.webp",
-    "이미지_경로": "output\\images\\WAW\\달의 울음.webp",
+    "이미지_경로": "data\\images\\WAW\\달의 울음.webp",
     "작업 중 피해량": "5~7",
     "탈출 여부": "비탈출 개체",
     "클리포트 카운터": "3",
@@ -1802,7 +1873,7 @@
         "착용 효과": "체력 +1 정신력 +1 작업 성공률 +1 작업 속도 +1 이동 속도 +1 공격 속도 +1",
         "착용 모습": "가슴에 브로치를 꽂음",
         "이미지_URL": "https://i.namu.wiki/i/Jmu-NOFjzZlnAFJ6bAHTMz0M_VAVOCAMIyfPhQx8nYleWyWYHqOWF-tNhyTPggQNI6g5eUdSnSFw6uixcv0_Vg.webp",
-        "이미지_경로": "output\\images\\WAW\\달의 울음_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\달의 울음_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "월광",
@@ -1815,7 +1886,7 @@
         "장착 요구 조건": "용기 Ⅲ 등급 Ⅳ",
         "추가 효과": "특수 공격 시 같은 공간에 있는 모든 직원에게 B 속성 보호막 부여",
         "이미지_URL": "https://i.namu.wiki/i/g1XUxi6cTZU--zMzwN6vJzKTcAc0CUUAqqZiJCKAThJ-vOlGJWAzuHwqnCgAi4HJgsxETbL4v4jN1u92Buj4wQ.webp",
-        "이미지_경로": "output\\images\\WAW\\달의 울음_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\달의 울음_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "월광",
@@ -1835,12 +1906,13 @@
     }
   },
   {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "풍운승려",
     "식별 코드": "D-01-110",
     "이미지_URL": "https://i.namu.wiki/i/Yeu9Kv9RdPFwxjP_fLEHLXZhDElcSIlF0iIVYHpF5y8NnLhhTDzhoX5sxEqoXE6D08yxZAoOYDJtjDNr62S_jzkoB93R8GhrHXVgsexzRjnRJHQbMUURK8_OUIxtKXjD2-nll2xsvXR5Iir5y93q4w.webp",
-    "이미지_경로": "output\\images\\WAW\\풍운승려.webp",
+    "이미지_경로": "data\\images\\WAW\\풍운승려.webp",
     "작업 중 피해량": "4-6",
     "탈출 여부": "O",
     "클리포트 카운터": "3",
@@ -1894,7 +1966,7 @@
         "착용 효과": "체력 +10, 정신력 -4",
         "착용 모습": "손에 염주를 쥐고 있다.",
         "이미지_URL": "https://i.namu.wiki/i/MJjJEIvoblUIcRxB4vqkFnjS23FJTq8uopatVzIbayE0693xSsO24dfwT8P8tm0HL7SYpbTtippai6lMmS7fFA.webp",
-        "이미지_경로": "output\\images\\WAW\\풍운승려_gift.webp"
+        "이미지_경로": "data\\images\\WAW\\풍운승려_gift.webp"
       },
       "무기 (E.G.O Weapon)": {
         "이름": "아미타",
@@ -1907,7 +1979,7 @@
         "장착 요구 조건": "절제 Ⅲ 등급 Ⅲ",
         "추가 효과": "없음",
         "이미지_URL": "https://i.namu.wiki/i/HdBmHzEnMbdcgcEcqNJ-zdbTufM4aQn_Fs47kKm_wpYM-g3S0dvRE1yWfX9FudLNQVcMxZAOJLRIldiAHYSSoA.webp",
-        "이미지_경로": "output\\images\\WAW\\풍운승려_weapon.webp"
+        "이미지_경로": "data\\images\\WAW\\풍운승려_weapon.webp"
       },
       "방어구 (E.G.O Suit)": {
         "이름": "아미타",
@@ -1927,12 +1999,30 @@
     }
   },
   {
+    "분류": "도구형",
+    "등급": "WAW",
+    "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
+    "환상체 이름": "거꾸로 가는 시계",
+    "식별 코드": "D-09-104",
+    "도구 유형": "단발형",
+    "이미지_URL": "https://i.namu.wiki/i/npitgOQxASQuUFSLmfuSHLG_tZ4UfZKsYldTW9NNXCxQgNge2dDPZiv0leNKFR7S6xvCKU12Udhm-ejVqBpLfiR7BlvslIqEAkmEl4uCvt2Qu6Hh_RltEdj_GCIa0g_hGCPW6vDMSezhWdu3vIdf7g.webp",
+    "이미지_경로": "data\\images\\WAW\\거꾸로 가는 시계.webp",
+    "사용 방법 및 효과": [
+      "관찰 레벨 1: 거꾸로 가는 시계의 작업을 1회 완료할 때마다 전구 중 1개가 점등되며 에너지가 충전된다.",
+      "관찰 레벨 2: 3등급 미만 직원이 작업을 진행한 경우에는 아무런 변화도 나타나지 않았다.",
+      "관찰 레벨 3: 전구가 모두 점등된 이후부터 거꾸로 가는 시계를 작동시킬 수 있다. 단, 거꾸로 가는 시계는 하루 한 번만 작동할 수 있으니 사용 시 신중을 요함.",
+      "관찰 레벨 4: <주의> 거꾸로 가는 기계가 완전히 충전된 이후에는 5등급 미만 직원의 접근을 엄격히 막을 것.",
+      "관찰 레벨 5: 5등급 이상인 직원만이 거꾸로 가는 시계를 정상적으로 작동시킬 수 있다. 거꾸로 가는 시계는 해당 직원을 제외한 나머지 직원들을 하루 중 가장 평온했던 순간으로 보내줄 것이다."
+    ]
+  },
+  {
+    "분류": "일반",
     "등급": "WAW",
     "출처_URL": "https://namu.wiki/w/Lobotomy%20Corporation/%ED%99%98%EC%83%81%EC%B2%B4/WAW%20%EB%93%B1%EA%B8%89",
     "환상체 이름": "나의 라임 오렌지 나무",
     "식별 코드": "O-02-23",
     "이미지_URL": "https://i.namu.wiki/i/urFjVvcxXWKzUdAXmQS75RFNqwKTrShQld1fs0QxWPAjU0Y02D4xWDzR2k6rls0A6DVWQwu4I6ZH9pffeJC15A.webp",
-    "이미지_경로": "output\\images\\WAW\\나의 라임 오렌지 나무.webp",
+    "이미지_경로": "data\\images\\WAW\\나의 라임 오렌지 나무.webp",
     "작업 중 피해량": "?-?",
     "탈출 여부": "O",
     "클리포트 카운터": "?",
